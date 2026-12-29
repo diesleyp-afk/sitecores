@@ -54,17 +54,17 @@ export function Header({ onOpenContact }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-outline-soft bg-cream-ground/95 backdrop-blur-xs">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 md:px-6 md:py-4">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-2 px-4 py-3 md:gap-4 md:px-6 md:py-4">
         <a
           href="#topo"
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-md pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-md pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground md:gap-2.5 md:pr-2"
         >
           <span className="inline-flex items-center gap-1" aria-hidden="true">
             <span className="h-2.5 w-2.5 rounded-full bg-terracotta-red md:h-3 md:w-3" />
             <span className="h-2.5 w-2.5 rounded-full bg-navy-blue md:h-3 md:w-3" />
             <span className="h-2.5 w-2.5 rounded-full bg-warm-amber md:h-3 md:w-3" />
           </span>
-          <span className="font-headline text-[22px] leading-none font-semibold whitespace-nowrap text-graphite-ink">
+          <span className="font-headline text-[19px] leading-none font-bold whitespace-nowrap text-graphite-ink sm:text-[22px]">
             {CLINIC_INFO.name}
           </span>
         </a>
@@ -97,7 +97,7 @@ export function Header({ onOpenContact }: HeaderProps) {
           <button
             type="button"
             onClick={() => onOpenContact('psicoterapia')}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-navy-blue px-4 py-2 font-body text-label-sm whitespace-nowrap text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground lg:min-h-[48px] lg:px-5 lg:py-3 lg:text-label-lg cursor-pointer"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-navy-blue px-3.5 py-2 font-body text-label-sm whitespace-nowrap text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground lg:min-h-[48px] lg:gap-2 lg:px-5 lg:py-3 lg:text-label-lg cursor-pointer"
           >
             <MessageCircle className="h-[18px] w-[18px] shrink-0 lg:h-5 lg:w-5" aria-hidden="true" />
             <span className="lg:hidden">WhatsApp</span>

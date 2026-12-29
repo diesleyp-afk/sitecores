@@ -34,6 +34,15 @@ export interface RoomItem {
   availabilityNote: string;
 }
 
+export interface StructureVideoConfig {
+  videoUrl: string;
+  heading: string;
+  subtitle: string;
+  comingSoonTitle: string;
+  comingSoonDescription: string;
+  ctaLabel: string;
+}
+
 export interface FaqItem {
   id: string;
   question: string;
@@ -52,22 +61,33 @@ export const CLINIC_INFO = {
   tagline: 'Psicologia e Neurodivergência',
   fullTagline: 'Psicologia, Neurodivergência e Convivência',
   locationShort: 'Bacacheri · Curitiba, PR',
-  locationFull: 'Bacacheri, Curitiba — PR',
+  addressOfficial: 'Av. Paraná, 1634 · Sala 10 · Bacacheri, Curitiba — PR',
   locationReference:
-    'Região tranquila e de fácil acesso próximo à Av. Prefeito Erasto Gaertner. Endereço completo enviado no agendamento.',
-  locationReferenceMobile:
-    'Região tranquila no Bacacheri, próximo à Av. Prefeito Erasto Gaertner. Endereço completo enviado no agendamento.',
+    'Fácil acesso no Bacacheri, em ambiente tranquilo preparado para conforto sensorial e privacidade.',
   hours: 'Segunda a sexta, das 8h às 20h · Sábados mediante agendamento',
   hoursShort: 'Seg a sex, 8h às 20h · Sábados sob agendamento',
-  crp: 'Clínica Cores · Responsabilidade Técnica — CRP 08/30225',
+  crp: 'Clínica Cores · Resp. Técnico: Diesley Patrick Moraes — CRP 08/30225 · CNPJ 45.160.147/0001-87',
   ethicsNote:
-    'Atuação em conformidade com o Código de Ética Profissional do Psicólogo (sem promessas de cura ou garantia de resultados) e proteção de dados conforme a LGPD.',
-  whatsappNumber: '5541999999999',
-  instagramUrl: 'https://instagram.com',
-  mapsUrl: 'https://maps.google.com/?q=Bacacheri+Curitiba+PR',
-  heroImage: '/src/assets/images/hero_clinica_cores_clean_1798505454928.jpg',
+    'Atuação em conformidade com o Código de Ética Profissional do Psicólogo (sem promessas de cura ou garantia de resultados), Resoluções CFP nº 31/2022 e nº 06/2019 e proteção de dados conforme a LGPD.',
+  whatsappNumber: '5541998147938',
+  whatsappDisplay: '(41) 99814-7938',
+  instagramUrl: 'https://www.instagram.com/clinica_cores/',
+  instagramHandle: '@clinica_cores',
+  mapsUrl: 'https://maps.google.com/?q=Av.+Paran%C3%A1,+1634,+Bacacheri,+Curitiba,+PR',
+  heroImage: './images/hero-clinica-cores.jpg',
   heroImageAlt:
     'Espaço de acolhimento da Clínica Cores no Bacacheri com luz natural quente, poltronas confortáveis, madeira natural e plantas.',
+};
+
+export const STRUCTURE_VIDEO: StructureVideoConfig = {
+  videoUrl: '',
+  heading: 'Conheça toda a estrutura da Clínica Cores em vídeo',
+  subtitle:
+    'Um tour pelos corredores, recepção e salas sensoriais para que você saiba exatamente o que encontrar antes da sua primeira visita.',
+  comingSoonTitle: 'Tour em vídeo em produção',
+  comingSoonDescription:
+    'Estamos finalizando a gravação do tour completo pelo espaço na Av. Paraná, 1634. Enquanto o vídeo não vai ao ar, você pode agendar uma visita presencial tranquila para conhecer as salas sem compromisso.',
+  ctaLabel: 'Agendar visita presencial pelo WhatsApp',
 };
 
 export const SERVICES: ServiceItem[] = [
@@ -123,7 +143,7 @@ export const ROOMS: RoomItem[] = [
     description:
       'Espaço amplo e acolhedor preparado para atendimentos lúdicos, infantis e grupos.',
     accent: 'terracotta',
-    image: '/src/assets/images/sala_vermelha_1798505442474.jpg',
+    image: './images/sala-vermelha.jpg',
     imageAlt:
       'Sala Vermelha da Clínica Cores: espaço amplo com estantes de madeira em altura acessível, almofadas em tom terracota e iluminação natural suave.',
     idealFor: [
@@ -147,7 +167,7 @@ export const ROOMS: RoomItem[] = [
     description:
       'Ambiente sereno de iluminação confortável para psicoterapia de jovens, adultos e avaliações.',
     accent: 'navy',
-    image: '/src/assets/images/sala_azul_1798505444225.jpg',
+    image: './images/sala-azul.jpg',
     imageAlt:
       'Sala Azul da Clínica Cores: consultório sereno com duas poltronas confortáveis, luminária de luz indireta e detalhes em azul-marinho.',
     idealFor: [
@@ -171,7 +191,7 @@ export const ROOMS: RoomItem[] = [
     description:
       'Espaço versátil e luminoso para atendimento clínico, orientação parental e supervisão.',
     accent: 'amber',
-    image: '/src/assets/images/sala_amarela_1798505442771.jpg',
+    image: './images/sala-amarela.jpg',
     imageAlt:
       'Sala Amarela da Clínica Cores: sala luminosa com mesa de madeira natural, cadeiras ergonômicas, plantas e detalhes em âmbar quente.',
     idealFor: [
@@ -197,10 +217,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       'O atendimento pelo WhatsApp é 100% humano, sem robôs ou mensagens automáticas apressadas. Você conversa diretamente com a nossa equipe para tirar dúvidas sobre horários, perfil do atendimento e acessibilidade antes de agendar.',
   },
   {
-    id: 'planos-reembolso',
-    question: 'A clínica atende planos de saúde ou reembolso?',
+    id: 'recibo-nota-fiscal',
+    question: 'A clínica emite recibo ou nota fiscal?',
     answer:
-      'Os atendimentos são particulares e emitimos recibo ou nota fiscal com as informações necessárias para que você possa solicitar reembolso junto ao seu plano de saúde, conforme as regras da sua operadora.',
+      'Sim. Os atendimentos são particulares e emitimos recibo ou nota fiscal com as informações necessárias para organização financeira ou solicitações de reembolso, conforme as regras de cada contrato.',
   },
   {
     id: 'diferenca-clinico-oficinas',

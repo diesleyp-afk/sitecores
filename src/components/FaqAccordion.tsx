@@ -1,19 +1,9 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { FAQ_ITEMS, FaqItem } from '../data/clinicData';
+import { FAQ_ITEMS } from '../data/clinicData';
 
-interface FaqAccordionProps {
-  heading?: string;
-  description?: string;
-  items?: FaqItem[];
-}
-
-export function FaqAccordion({
-  heading = 'Perguntas Frequentes',
-  description = 'Respostas diretas para você saber o que esperar antes do primeiro contato.',
-  items = FAQ_ITEMS,
-}: FaqAccordionProps) {
-  const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
+export function FaqAccordion() {
+  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
 
   const handleToggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -27,15 +17,15 @@ export function FaqAccordion({
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="flex flex-col gap-2 lg:col-span-4">
           <h2 className="font-headline text-headline-lg text-graphite-ink">
-            {heading}
+            Perguntas Frequentes
           </h2>
           <p className="font-body text-body-md text-graphite-muted text-pretty">
-            {description}
+            Respostas diretas para você saber o que esperar antes do primeiro contato.
           </p>
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-8">
-          {items.map((item) => {
+          {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
             const buttonId = `faq-button-${item.id}`;

@@ -58,10 +58,16 @@ test('buildWhatsAppMessage includes room only for room-related topics and uses d
   assert.match(visitMsg, /Quero conhecer a iluminação da sala\./);
 });
 
-test('buildWhatsAppUrl encodes text and strips non-digits from phone', () => {
-  const url = buildWhatsAppUrl('Olá Clínica Cores', '+55 (41) 99999-9999');
+test('buildWhatsAppUrl encodes text and uses official Clínica Cores phone 5541998147938', () => {
+  const defaultUrl = buildWhatsAppUrl('Olá Clínica Cores');
   assert.equal(
-    url,
-    'https://wa.me/5541999999999?text=Ol%C3%A1%20Cl%C3%ADnica%20Cores',
+    defaultUrl,
+    'https://wa.me/5541998147938?text=Ol%C3%A1%20Cl%C3%ADnica%20Cores',
+  );
+
+  const formattedUrl = buildWhatsAppUrl('Olá Clínica Cores', '+55 (41) 99814-7938');
+  assert.equal(
+    formattedUrl,
+    'https://wa.me/5541998147938?text=Ol%C3%A1%20Cl%C3%ADnica%20Cores',
   );
 });

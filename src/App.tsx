@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -19,16 +19,12 @@ import {
   SERVICES,
   ServiceItem,
 } from './data/clinicData';
-import {
-  EditableClinicContent,
-  createDefaultClinicContent,
-} from './utils/clinicContentExchange';
 import { ClinicImage } from './components/ClinicImage';
 import { FaqAccordion } from './components/FaqAccordion';
 import { Footer } from './components/Footer';
-import { GoogleDriveWorkspace } from './components/GoogleDriveWorkspace';
 import { Header } from './components/Header';
 import { RoomDetailModal } from './components/RoomDetailModal';
+import { StructureVideoCard } from './components/StructureVideoCard';
 import { WhatsAppModal } from './components/WhatsAppModal';
 
 const SERVICE_ACCENT_MAP: Record<
@@ -95,38 +91,12 @@ function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
 }
 
 export default function App() {
-  const [clinicContent, setClinicContent] = useState<EditableClinicContent>(() =>
-    createDefaultClinicContent(),
-  );
-  const [importedSourceName, setImportedSourceName] = useState<string | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [contactTopic, setContactTopic] = useState<ContactTopicId>('psicoterapia');
   const [contactRoomId, setContactRoomId] = useState<RoomItem['id'] | 'sem-preferencia'>(
     'sem-preferencia',
   );
   const [selectedRoom, setSelectedRoom] = useState<RoomItem | null>(null);
-
-  const mergedServices = useMemo<ServiceItem[]>(
-    () =>
-      SERVICES.map((baseService) => {
-        const override = clinicContent.servicesSection.items.find(
-          (item) => item.id === baseService.id,
-        );
-        return override ? { ...baseService, ...override } : baseService;
-      }),
-    [clinicContent.servicesSection.items],
-  );
-
-  const mergedRooms = useMemo<RoomItem[]>(
-    () =>
-      ROOMS.map((baseRoom) => {
-        const override = clinicContent.roomsSection.items.find(
-          (item) => item.id === baseRoom.id,
-        );
-        return override ? { ...baseRoom, ...override } : baseRoom;
-      }),
-    [clinicContent.roomsSection.items],
-  );
 
   const openContact = (
     topic: ContactTopicId = 'psicoterapia',
@@ -140,19 +110,6 @@ export default function App() {
   const handleScheduleRoomVisit = (roomId: RoomItem['id']) => {
     setSelectedRoom(null);
     openContact('visita', roomId);
-  };
-
-  const handleApplyImportedContent = (
-    nextContent: EditableClinicContent,
-    fileName: string,
-  ) => {
-    setClinicContent(nextContent);
-    setImportedSourceName(fileName);
-  };
-
-  const handleResetContent = () => {
-    setClinicContent(createDefaultClinicContent());
-    setImportedSourceName(null);
   };
 
   return (
@@ -178,31 +135,31 @@ export default function App() {
               <div className="inline-flex items-center gap-2 self-start rounded-full border border-outline-soft bg-surface-card px-3 py-1 md:px-4">
                 <MapPin className="h-4 w-4 text-warm-amber md:h-[18px] md:w-[18px]" aria-hidden="true" />
                 <span className="font-body text-label-sm text-graphite-ink">
-                  {clinicContent.hero.locationBadge}
+                  {CLINIC_INFO.locationShort}
                 </span>
               </div>
 
               <h1 className="text-display-lg text-graphite-ink text-balance">
-                {clinicContent.hero.headline}
+                Cuidado psicológico baseado em evidências, no seu ritmo.
               </h1>
 
               <p className="max-w-prose font-body text-body-lg text-graphite-muted text-pretty">
-                {clinicContent.hero.subheadline}
+                Atendimento neuroafirmativo para crianças, adolescentes, adultos e famílias no Bacacheri, Curitiba — com escuta ética, ambiente confortável e atendimento humano desde a primeira mensagem.
               </p>
 
-              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
                   type="button"
                   onClick={() => openContact('psicoterapia')}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-navy-blue px-5 py-3 font-body text-label-lg whitespace-nowrap text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:w-auto cursor-pointer"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-navy-blue px-5 py-3 font-body text-[14px] font-semibold whitespace-nowrap text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:w-auto cursor-pointer"
                 >
-                  <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <MessageCircle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
                   <span>Conversar com a equipe no WhatsApp</span>
                 </button>
 
                 <a
                   href="#servicos"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-outline-strong bg-surface-card px-6 py-3 font-body text-label-lg whitespace-nowrap text-graphite-ink transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:w-auto"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-outline-strong bg-surface-card px-5 py-3 font-body text-[14px] font-semibold whitespace-nowrap text-graphite-ink transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:w-auto"
                 >
                   <span>Conhecer os serviços</span>
                 </a>
@@ -221,7 +178,7 @@ export default function App() {
                 />
                 <figcaption className="flex items-center justify-between gap-4 px-1 pt-3 md:pt-4">
                   <span className="font-body text-body-sm text-graphite-muted">
-                    {clinicContent.hero.caption}
+                    Espaço pensado para conforto sensorial, luz natural e acolhimento tranquilo.
                   </span>
                   <span className="hidden shrink-0 items-center gap-1.5 sm:inline-flex" aria-hidden="true">
                     <span className="h-2.5 w-2.5 rounded-full bg-terracotta-red" />
@@ -241,15 +198,15 @@ export default function App() {
         >
           <div className="mb-6 flex max-w-2xl flex-col gap-2 md:mb-8">
             <h2 className="font-headline text-headline-lg text-graphite-ink">
-              {clinicContent.servicesSection.heading}
+              Como podemos ajudar
             </h2>
             <p className="font-body text-body-lg text-graphite-muted text-pretty">
-              {clinicContent.servicesSection.description}
+              Frentes de cuidado e convivência estruturadas com rigor técnico, respeito à neurodiversidade e linguagem clara para cada etapa.
             </p>
           </div>
 
           <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 md:gap-6">
-            {mergedServices.map((service) => {
+            {SERVICES.map((service) => {
               const accent = SERVICE_ACCENT_MAP[service.accent];
               return (
                 <article
@@ -294,22 +251,22 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. Bloco "Conheça nossas salas" */}
+        {/* 3. Bloco "Conheça nossas salas" + Vídeo da estrutura */}
         <section
           id="salas"
           className="scroll-mt-24 mx-auto max-w-[1200px] border-t border-outline-soft px-4 py-12 md:px-6 md:py-[72px]"
         >
           <div className="mb-6 flex max-w-2xl flex-col gap-2 md:mb-8">
             <h2 className="font-headline text-headline-lg text-graphite-ink">
-              {clinicContent.roomsSection.heading}
+              Conheça nossas salas
             </h2>
             <p className="font-body text-body-lg text-graphite-muted text-pretty">
-              {clinicContent.roomsSection.description}
+              Três ambientes preparados no Bacacheri com iluminação confortável, acústica cuidadosa e identidade própria.
             </p>
           </div>
 
           <div className="grid grid-cols-1 items-stretch gap-4 md:gap-6 lg:grid-cols-3">
-            {mergedRooms.map((room) => {
+            {ROOMS.map((room) => {
               const accent = ROOM_ACCENT_MAP[room.accent];
               return (
                 <article
@@ -361,6 +318,8 @@ export default function App() {
               );
             })}
           </div>
+
+          <StructureVideoCard onScheduleVisit={() => openContact('visita')} />
         </section>
 
         {/* 4. Bloco "Para Psicólogos — Supervisão e Sublocação" */}
@@ -371,10 +330,10 @@ export default function App() {
           <article className="flex flex-col gap-6 rounded-xl border border-outline-soft bg-surface-card p-6 md:gap-8 md:p-8">
             <header className="flex max-w-2xl flex-col gap-1.5">
               <span className="font-body text-label-sm tracking-wider text-navy-blue uppercase">
-                {clinicContent.psychologistsSection.eyebrow}
+                Para Psicólogos
               </span>
               <h2 className="font-headline text-headline-lg text-graphite-ink">
-                {clinicContent.psychologistsSection.heading}
+                Supervisão e Sublocação de Salas
               </h2>
             </header>
 
@@ -383,11 +342,11 @@ export default function App() {
                 <div className="inline-flex items-center gap-2 text-navy-blue">
                   <BookOpen className="h-5 w-5 shrink-0 md:h-[22px] md:w-[22px]" aria-hidden="true" />
                   <h3 className="font-headline text-headline-sm text-graphite-ink">
-                    {clinicContent.psychologistsSection.supervisionTitle}
+                    Supervisão Clínica (&ldquo;O Bom Psicólogo&rdquo;)
                   </h3>
                 </div>
                 <p className="font-body text-body-md text-graphite-muted text-pretty">
-                  {clinicContent.psychologistsSection.supervisionDescription}
+                  Acompanhamento técnico de casos e prática clínica baseada em evidências.
                 </p>
                 <button
                   type="button"
@@ -403,11 +362,11 @@ export default function App() {
                 <div className="inline-flex items-center gap-2 text-warm-amber">
                   <DoorOpen className="h-5 w-5 shrink-0 md:h-[22px] md:w-[22px]" aria-hidden="true" />
                   <h3 className="font-headline text-headline-sm text-graphite-ink">
-                    {clinicContent.psychologistsSection.subleaseTitle}
+                    Sublocação de Salas (Coworking Clínico)
                   </h3>
                 </div>
                 <p className="font-body text-body-md text-graphite-muted text-pretty">
-                  {clinicContent.psychologistsSection.subleaseDescription}
+                  Estrutura pronta no Bacacheri para profissionais da saúde mental atenderem com conforto e privacidade.
                 </p>
                 <button
                   type="button"
@@ -422,7 +381,7 @@ export default function App() {
 
             <footer className="flex flex-col justify-between gap-4 border-t border-outline-soft pt-5 sm:flex-row sm:items-center">
               <p className="font-body text-body-sm text-graphite-muted">
-                {clinicContent.psychologistsSection.footerNote}
+                Turnos flexíveis por hora ou período, com recepção acolhedora e internet dedicada.
               </p>
               <button
                 type="button"
@@ -437,23 +396,11 @@ export default function App() {
         </section>
 
         {/* 5. Perguntas Frequentes */}
-        <FaqAccordion
-          heading={clinicContent.faqSection.heading}
-          description={clinicContent.faqSection.description}
-          items={clinicContent.faqSection.items}
-        />
-
-        {/* 6. Central Google Drive (Exportação e Refinamento com Agentes) */}
-        <GoogleDriveWorkspace
-          content={clinicContent}
-          importedSourceName={importedSourceName}
-          onApplyImportedContent={handleApplyImportedContent}
-          onResetContent={handleResetContent}
-        />
+        <FaqAccordion />
       </main>
 
-      {/* 7. Rodapé Institucional e Ético */}
-      <Footer onOpenContact={openContact} meta={clinicContent.clinicMeta} />
+      {/* 6. Rodapé Institucional e Ético */}
+      <Footer onOpenContact={openContact} />
 
       {/* Modais interativos */}
       <RoomDetailModal
@@ -466,7 +413,6 @@ export default function App() {
         isOpen={contactOpen}
         initialTopic={contactTopic}
         initialRoomId={contactRoomId}
-        whatsappNumber={clinicContent.clinicMeta.whatsappNumber}
         onClose={() => setContactOpen(false)}
       />
     </div>
