@@ -214,7 +214,7 @@ export function WhatsAppModal({
                       setMessageEditedManually(false);
                       setCustomMessage('');
                     }}
-                    className="font-body text-[13px] font-semibold text-navy-blue underline-offset-4 hover:underline cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center rounded-md px-2 font-body text-label-sm text-navy-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
                   >
                     Restaurar texto padrão
                   </button>

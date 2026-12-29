@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://clinicacorescuritiba.com.br/sitemap.xml

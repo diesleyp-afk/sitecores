@@ -41,3 +41,10 @@ test('resolveStructureVideo handles local and remote direct MP4 links', () => {
     },
   );
 });
+
+test('resolveStructureVideo blocks unsafe URL schemes', () => {
+  assert.deepEqual(resolveStructureVideo('javascript:alert(1)'), { kind: 'empty' });
+  assert.deepEqual(resolveStructureVideo('data:text/html,<script>alert(1)</script>'), {
+    kind: 'empty',
+  });
+});

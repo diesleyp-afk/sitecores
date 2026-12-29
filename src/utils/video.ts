@@ -55,7 +55,17 @@ export function resolveStructureVideo(rawUrl: string): ResolvedVideoSource {
       }
     }
   } catch {
-    // Treat relative paths like ./videos/tour.mp4 as direct video sources
+    // Relative paths are checked below before returning as direct video sources
+  }
+
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) {
+    return { kind: 'empty' };
+  }
+
+  const isSafeRelative = trimmed.startsWith('./') || trimmed.startsWith('/');
+  const isSafeHttp = /^https?:\/\//i.test(trimmed);
+  if (!isSafeRelative && !isSafeHttp) {
+    return { kind: 'empty' };
   }
 
   return { kind: 'direct', src: trimmed };

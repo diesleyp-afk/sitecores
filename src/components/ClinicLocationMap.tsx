@@ -92,14 +92,18 @@ function ClinicMapViewport({ place }: ClinicMapViewportProps) {
                 <p className="text-[14px] leading-snug font-bold text-navy-blue">
                   {place.displayName}
                 </p>
-                <p className="text-[13px] leading-snug text-graphite-muted">
+                <p className="text-[14px] leading-snug text-graphite-muted">
                   {place.formattedAddress}
                 </p>
                 <a
-                  href={place.googleMapsURI || CLINIC_INFO.directionsUrl}
+                  href={
+                    place.googleMapsURI && place.googleMapsURI.startsWith('https://')
+                      ? place.googleMapsURI
+                      : CLINIC_INFO.directionsUrl
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-navy-blue underline-offset-4 hover:underline"
+                  className="mt-1 inline-flex items-center gap-1 py-1 text-[14px] font-semibold text-navy-blue underline-offset-4 hover:underline"
                 >
                   <span>Traçar rota no Google Maps</span>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -265,7 +269,7 @@ export function ClinicLocationMap() {
       >
         <ClinicMapResolver />
       </APIProvider>
-      <p className="font-body text-[12px] text-graphite-muted">
+      <p className="font-body text-body-sm text-graphite-muted">
         Mapa fornecido por Google Maps Platform — sujeito aos{' '}
         <a
           href="https://maps.google.com/help/terms_maps/?utm_campaign=gmp_mcp_codeassist_v1_aistudio"

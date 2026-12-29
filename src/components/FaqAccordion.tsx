@@ -12,7 +12,7 @@ export function FaqAccordion() {
   return (
     <section
       id="faq"
-      className="scroll-mt-24 mx-auto max-w-[1200px] border-t border-outline-soft px-4 py-12 md:px-6 md:py-[72px]"
+      className="scroll-mt-24 mx-auto max-w-[1200px] border-t border-outline-soft/75 px-4 py-12 md:px-6 md:py-[72px]"
     >
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="flex flex-col gap-2 lg:col-span-4">

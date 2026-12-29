@@ -126,7 +126,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col bg-cream-ground text-graphite-ink">
       {mapsQuotaExceeded && (
-        <div className="sticky top-0 z-50 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-xs text-amber-900 shadow-sm md:text-sm">
+        <div className="sticky top-0 z-50 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-sm text-amber-900 shadow-sm">
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
             <a
@@ -152,12 +152,16 @@ export default function App() {
 
       <Header onOpenContact={openContact} />
 
-      <main id="conteudo-principal" className="flex-1">
-        {/* 1. Hero (Primeira Dobra) */}
-        <section id="topo" className="relative scroll-mt-24 overflow-x-clip">
-          <OrganicBackdrop variant="hero" />
-          <div className="relative z-10 mx-auto max-w-[1200px] px-4 pt-6 pb-12 md:px-6 md:pt-12 md:pb-[72px]">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="relative flex flex-1 flex-col overflow-x-clip">
+        <OrganicBackdrop />
+
+        <main id="conteudo-principal" className="relative z-10 flex-1">
+          {/* 1. Hero (Primeira Dobra) */}
+          <section
+            id="topo"
+            className="scroll-mt-24 mx-auto max-w-[1200px] px-4 pt-6 pb-12 md:px-6 md:pt-12 md:pb-[72px]"
+          >
+            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="flex flex-col gap-5 lg:col-span-6 lg:gap-6">
               <a
                 href={CLINIC_INFO.mapsUrl}
@@ -241,18 +245,15 @@ export default function App() {
                 </figcaption>
               </figure>
             </div>
-          </div>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        {/* 2. Bloco "Como podemos ajudar" */}
-        <section
-          id="servicos"
-          className="relative scroll-mt-24 overflow-x-clip border-t border-outline-soft"
-        >
-          <OrganicBackdrop variant="services" />
-          <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-12 md:px-6 md:py-[72px]">
-          <div className="mb-6 flex max-w-2xl flex-col gap-2 md:mb-8">
+          {/* 2. Bloco "Como podemos ajudar" */}
+          <section
+            id="servicos"
+            className="scroll-mt-24 mx-auto max-w-[1200px] border-t border-outline-soft/75 px-4 py-12 md:px-6 md:py-[72px]"
+          >
+            <div className="mb-6 flex max-w-2xl flex-col gap-2 md:mb-8">
             <h2 className="font-headline text-headline-lg text-graphite-ink">
               Como podemos ajudar
             </h2>
@@ -304,18 +305,15 @@ export default function App() {
                 </article>
               );
             })}
-          </div>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        {/* 3. Bloco "Conheça nossas salas" + Vídeo da estrutura */}
-        <section
-          id="salas"
-          className="relative scroll-mt-24 overflow-x-clip border-t border-outline-soft"
-        >
-          <OrganicBackdrop variant="rooms" />
-          <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-12 md:px-6 md:py-[72px]">
-          <div className="mb-6 flex max-w-2xl flex-col gap-2 md:mb-8">
+          {/* 3. Bloco "Conheça nossas salas" + Vídeo da estrutura */}
+          <section
+            id="salas"
+            className="scroll-mt-24 mx-auto max-w-[1200px] border-t border-outline-soft/75 px-4 py-12 md:px-6 md:py-[72px]"
+          >
+            <div className="mb-6 flex max-w-2xl flex-col gap-2 md:mb-8">
             <h2 className="font-headline text-headline-lg text-graphite-ink">
               Conheça nossas salas
             </h2>
@@ -407,18 +405,15 @@ export default function App() {
             })}
           </div>
 
-          <StructureVideoCard onScheduleVisit={() => openContact('visita')} />
-          </div>
-        </section>
+            <StructureVideoCard onScheduleVisit={() => openContact('visita')} />
+          </section>
 
-        {/* 4. Bloco "Para Psicólogos — Supervisão e Sublocação" */}
-        <section
-          id="para-psicologos"
-          className="relative scroll-mt-24 overflow-x-clip border-t border-outline-soft"
-        >
-          <OrganicBackdrop variant="cta" />
-          <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-12 md:px-6 md:py-[72px]">
-          <article className="flex flex-col gap-6 rounded-xl border border-outline-soft bg-surface-card p-6 md:gap-8 md:p-8">
+          {/* 4. Bloco "Para Psicólogos — Supervisão e Sublocação" */}
+          <section
+            id="para-psicologos"
+            className="scroll-mt-24 mx-auto max-w-[1200px] border-t border-outline-soft/75 px-4 py-12 md:px-6 md:py-[72px]"
+          >
+            <article className="flex flex-col gap-6 rounded-xl border border-outline-soft bg-surface-card p-6 md:gap-8 md:p-8">
             <header className="flex max-w-2xl flex-col gap-1.5">
               <span className="font-body text-label-sm tracking-wider text-navy-blue uppercase">
                 Para Psicólogos
@@ -483,16 +478,16 @@ export default function App() {
                 <span>Consultar horários e disponibilidade no WhatsApp</span>
               </button>
             </footer>
-          </article>
-          </div>
-        </section>
+            </article>
+          </section>
 
-        {/* 5. Perguntas Frequentes */}
-        <FaqAccordion />
-      </main>
+          {/* 5. Perguntas Frequentes */}
+          <FaqAccordion />
+        </main>
 
-      {/* 6. Rodapé Institucional e Ético */}
-      <Footer onOpenContact={openContact} />
+        {/* 6. Rodapé Institucional e Ético */}
+        <Footer onOpenContact={openContact} />
+      </div>
 
       {/* Modais interativos */}
       <RoomDetailModal

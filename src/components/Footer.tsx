@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Camera, Clock, ExternalLink, Map as MapIcon, MapPin, MessageCircle } from 'lucide-react';
 import { CLINIC_INFO, ContactTopicId } from '../data/clinicData';
 import { ClinicLocationMap } from './ClinicLocationMap';
-import { OrganicBackdrop } from './OrganicBackdrop';
 
 interface FooterProps {
   onOpenContact: (topic?: ContactTopicId) => void;
@@ -20,10 +19,9 @@ export function Footer({ onOpenContact }: FooterProps) {
   return (
     <footer
       id="contato"
-      className="relative scroll-mt-24 overflow-x-clip border-t border-outline-soft bg-surface-card"
+      className="relative z-10 scroll-mt-24 border-t border-outline-soft/80 bg-surface-card/72 backdrop-blur-[2px]"
     >
-      <OrganicBackdrop variant="footer" />
-      <div className="relative z-10 mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-12 md:px-6">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-12 md:px-6">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-5">
             <div className="flex flex-col items-start gap-2">
