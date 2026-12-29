@@ -71,14 +71,16 @@ export const CLINIC_INFO = {
     'Atuação em conformidade com o Código de Ética Profissional do Psicólogo (sem promessas de cura ou garantia de resultados), Resoluções CFP nº 31/2022 e nº 06/2019 e proteção de dados conforme a LGPD.',
   whatsappNumber: '5541998147938',
   whatsappDisplay: '(41) 99814-7938',
+  whatsappDirectUrl: 'https://wa.me/5541998147938',
   instagramUrl: 'https://www.instagram.com/clinica_cores/',
   instagramHandle: '@clinica_cores',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Cores+Interven%C3%A7%C3%A3o+Comportamental,+Av.+Paran%C3%A1,+1634,+Bacacheri,+Curitiba+-+PR,+82510-000',
   directionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=Cl%C3%ADnica+Cores+Interven%C3%A7%C3%A3o+Comportamental,+Av.+Paran%C3%A1,+1634,+Bacacheri,+Curitiba+-+PR,+82510-000',
-  logoImage: './images/logo-clinica-cores.png',
-  logoAlt: 'Logo oficial da Clínica Cores',
+  logoHeaderImage: './images/logo-clinica-cores-cabecalho.png',
+  logoCompleteImage: './images/logo-clinica-cores-completa.png',
+  logoAlt: 'Clínica Cores — Psicologia e Habilidades Sociais',
   logoSubtitle: 'Psicologia e Habilidades Sociais',
   heroImage: './images/hero-clinica-cores.jpg',
   heroImageAlt:
@@ -110,9 +112,9 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'avaliacao-neuropsicologica',
     title: 'Avaliação Neuropsicológica',
-    subtitle: 'Ato privativo de psicólogos inscritos no CRP',
+    subtitle: 'Realizada exclusivamente por psicólogos com registro ativo no CRP',
     description:
-      'Investigação clínica detalhada e devolutiva clara para famílias e escolas (ato privativo de psicólogos inscritos no CRP).',
+      'Investigação clínica detalhada e devolutiva clara para famílias e escolas, realizada exclusivamente por psicólogos com registro ativo no CRP.',
     accent: 'terracotta',
     icon: 'clipboard',
     topicId: 'avaliacao',
@@ -131,9 +133,9 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'saude-mental-escolas-empresas',
     title: 'Saúde Mental para Escolas e Empresas',
-    subtitle: 'Orientação escolar (PEI) e programas NR-1',
+    subtitle: 'Plano de adaptação escolar (PEI) e saúde mental no trabalho (norma NR-1)',
     description:
-      'Palestras, orientação escolar (PEI) e programas de riscos psicossociais (NR-1).',
+      'Palestras, apoio ao plano de adaptação escolar (PEI) e programas de saúde mental no trabalho (norma NR-1).',
     accent: 'neutral',
     icon: 'school',
     topicId: 'escolas-empresas',
@@ -232,7 +234,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'diferenca-clinico-oficinas',
     question: 'Qual a diferença entre atendimento clínico e oficinas/grupos?',
     answer:
-      'As oficinas e grupos de habilidades sociais têm foco em convivência, comunicação e autonomia em pequenas turmas. Já a psicoterapia individual e a avaliação neuropsicológica — incluindo a emissão de laudos e documentos psicológicos — são atos privativos de psicólogos com registro ativo no CRP.',
+      'As oficinas e grupos de habilidades sociais têm foco em convivência, comunicação e autonomia em pequenas turmas. Já a psicoterapia individual e a avaliação neuropsicológica — incluindo a emissão de laudos e documentos psicológicos — são realizadas exclusivamente por psicólogos com registro ativo no CRP.',
   },
   {
     id: 'agendar-visita',
@@ -262,9 +264,9 @@ export const CONTACT_TOPICS: ContactTopic[] = [
   },
   {
     id: 'escolas-empresas',
-    label: 'Escolas e Empresas (PEI / NR-1)',
+    label: 'Escolas e Empresas — plano de adaptação escolar (PEI) e norma NR-1',
     defaultGreeting:
-      'Gostaria de conversar sobre palestras, orientação escolar (PEI) ou programas NR-1.',
+      'Gostaria de conversar sobre palestras, plano de adaptação escolar (PEI) ou saúde mental no trabalho (norma NR-1).',
   },
   {
     id: 'supervisao',

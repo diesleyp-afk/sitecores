@@ -90,7 +90,7 @@ export function RoomDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar detalhes da sala"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-soft bg-surface-soft text-graphite-ink transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
+            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-outline-soft bg-surface-soft text-graphite-ink transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

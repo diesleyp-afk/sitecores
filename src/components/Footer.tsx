@@ -1,11 +1,20 @@
-import { Camera, Clock, Map as MapIcon, MapPin, MessageCircle } from 'lucide-react';
+import { useState } from 'react';
+import { Camera, Clock, ExternalLink, Map as MapIcon, MapPin, MessageCircle } from 'lucide-react';
 import { CLINIC_INFO, ContactTopicId } from '../data/clinicData';
 
 interface FooterProps {
   onOpenContact: (topic?: ContactTopicId) => void;
 }
 
+type FooterLogoStage = 'complete' | 'header' | 'text';
+
 export function Footer({ onOpenContact }: FooterProps) {
+  const [logoStage, setLogoStage] = useState<FooterLogoStage>('complete');
+
+  const handleLogoError = () => {
+    setLogoStage((prev) => (prev === 'complete' ? 'header' : 'text'));
+  };
+
   return (
     <footer
       id="contato"
@@ -15,17 +24,37 @@ export function Footer({ onOpenContact }: FooterProps) {
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-5">
             <div className="flex flex-col items-start gap-2">
-              <img
-                src={CLINIC_INFO.logoImage}
-                alt={CLINIC_INFO.logoAlt}
-                width={176}
-                height={59}
-                loading="lazy"
-                className="h-14 w-auto object-contain"
-              />
-              <p className="font-body text-label-lg tracking-wide text-navy-blue">
-                {CLINIC_INFO.logoSubtitle}
-              </p>
+              {logoStage === 'text' ? (
+                <>
+                  <span className="font-headline text-headline-sm text-navy-blue">
+                    {CLINIC_INFO.name}
+                  </span>
+                  <p className="font-body text-label-lg tracking-wide text-graphite-muted">
+                    {CLINIC_INFO.logoSubtitle}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <img
+                    src={
+                      logoStage === 'complete'
+                        ? CLINIC_INFO.logoCompleteImage
+                        : CLINIC_INFO.logoHeaderImage
+                    }
+                    alt={CLINIC_INFO.logoAlt}
+                    width={167}
+                    height={56}
+                    loading="lazy"
+                    onError={handleLogoError}
+                    className="h-14 w-auto object-contain"
+                  />
+                  {logoStage === 'header' && (
+                    <p className="font-body text-label-lg tracking-wide text-navy-blue">
+                      {CLINIC_INFO.logoSubtitle}
+                    </p>
+                  )}
+                </>
+              )}
             </div>
 
             <div className="flex flex-col gap-1.5">
@@ -33,7 +62,7 @@ export function Footer({ onOpenContact }: FooterProps) {
                 href={CLINIC_INFO.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-start gap-2 rounded-md text-graphite-ink underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue"
+                className="group inline-flex min-h-[44px] items-start gap-2 rounded-md py-1 text-graphite-ink underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue"
               >
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-navy-blue" aria-hidden="true" />
                 <span className="font-body text-body-md text-graphite-ink">
@@ -49,24 +78,36 @@ export function Footer({ onOpenContact }: FooterProps) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => onOpenContact('psicoterapia')}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-navy-blue px-4 py-2 font-body text-label-sm whitespace-nowrap text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card sm:flex-initial sm:text-label-lg cursor-pointer"
-              >
-                <MessageCircle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                <span className="tabular-nums">{CLINIC_INFO.whatsappDisplay}</span>
-              </button>
+            <div className="flex flex-col gap-2 pt-1">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onOpenContact('psicoterapia')}
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-navy-blue px-4 py-2 font-body text-label-sm whitespace-nowrap text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card sm:flex-initial sm:text-label-lg cursor-pointer"
+                >
+                  <MessageCircle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                  <span className="tabular-nums">{CLINIC_INFO.whatsappDisplay}</span>
+                </button>
+
+                <a
+                  href={CLINIC_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-outline-soft bg-surface-soft px-4 py-2 font-body text-label-sm whitespace-nowrap text-graphite-ink transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card sm:flex-initial sm:text-label-lg"
+                >
+                  <Camera className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                  <span>{CLINIC_INFO.instagramHandle}</span>
+                </a>
+              </div>
 
               <a
-                href={CLINIC_INFO.instagramUrl}
+                href={CLINIC_INFO.whatsappDirectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-outline-soft bg-surface-soft px-4 py-2 font-body text-label-sm whitespace-nowrap text-graphite-ink transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card sm:flex-initial sm:text-label-lg"
+                className="inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-md font-body text-body-sm font-medium text-navy-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue"
               >
-                <Camera className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                <span>{CLINIC_INFO.instagramHandle}</span>
+                <span>Prefere abrir o WhatsApp direto sem preencher?</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>
           </div>

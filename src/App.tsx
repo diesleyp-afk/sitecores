@@ -137,7 +137,7 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Abrir localização da Clínica Cores no Google Maps"
-                className="inline-flex items-center gap-2 self-start rounded-full border border-outline-soft bg-surface-card px-3 py-1 transition-colors duration-120 ease-out hover:border-navy-border hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground md:px-4"
+                className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-full border border-outline-soft bg-surface-card px-3.5 py-2 transition-colors duration-120 ease-out hover:border-navy-border hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground md:px-4"
               >
                 <MapPin className="h-4 w-4 shrink-0 text-warm-amber md:h-[18px] md:w-[18px]" aria-hidden="true" />
                 <span className="font-body text-label-sm text-graphite-ink">
@@ -157,7 +157,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openContact('psicoterapia')}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-navy-blue px-5 py-3 font-body text-[14px] font-semibold whitespace-nowrap text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:w-auto cursor-pointer"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-navy-blue px-5 py-3 text-center font-body text-[14px] leading-snug font-semibold text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:w-auto cursor-pointer"
                 >
                   <MessageCircle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
                   <span>Conversar com a equipe no WhatsApp</span>
@@ -165,7 +165,7 @@ export default function App() {
 
                 <a
                   href="#servicos"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-outline-strong bg-surface-card px-5 py-3 font-body text-[14px] font-semibold whitespace-nowrap text-graphite-ink transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:w-auto"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-outline-strong bg-surface-card px-5 py-3 text-center font-body text-[14px] leading-snug font-semibold text-graphite-ink transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:w-auto"
                 >
                   <span>Conhecer os serviços</span>
                 </a>
@@ -246,7 +246,7 @@ export default function App() {
                     type="button"
                     aria-label={`Tirar dúvidas sobre ${service.title}`}
                     onClick={() => openContact(service.topicId)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 self-start rounded-md font-body text-label-sm text-navy-blue underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-md font-body text-label-sm text-navy-blue underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
                   >
                     <span>Tirar dúvidas sobre este serviço</span>
                     <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -315,7 +315,7 @@ export default function App() {
                     type="button"
                     aria-label={`Ver detalhes e estrutura da ${room.name}`}
                     onClick={() => setSelectedRoom(room)}
-                    className={`inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border bg-surface-soft px-4 font-body text-label-sm transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer ${accent.border} ${accent.heading}`}
+                    className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border bg-surface-soft px-4 font-body text-label-sm transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer ${accent.border} ${accent.heading}`}
                   >
                     <span>Ver detalhes e estrutura</span>
                     <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -357,7 +357,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openContact('supervisao')}
-                  className="mt-2 inline-flex min-h-[36px] items-center gap-1.5 self-start font-body text-label-sm text-navy-blue underline-offset-4 hover:underline cursor-pointer"
+                  className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-md font-body text-label-sm text-navy-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
                 >
                   <span>Consultar supervisão</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -377,7 +377,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openContact('sublocacao')}
-                  className="mt-2 inline-flex min-h-[36px] items-center gap-1.5 self-start font-body text-label-sm text-warm-amber underline-offset-4 hover:underline cursor-pointer"
+                  className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-md font-body text-label-sm text-warm-amber underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
                 >
                   <span>Consultar sublocação</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

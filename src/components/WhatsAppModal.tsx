@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Copy, ExternalLink, MessageCircle, ShieldCheck, X } from 'lucide-react';
 import {
+  CLINIC_INFO,
   CONTACT_TOPICS,
   ContactTopicId,
   PREFERRED_PERIODS,
@@ -157,7 +158,7 @@ export function WhatsAppModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar janela de contato"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-outline-soft bg-surface-soft text-graphite-ink transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
+            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-outline-soft bg-surface-soft text-graphite-ink transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -218,7 +219,7 @@ export function WhatsAppModal({
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="self-start font-body text-body-sm font-semibold text-navy-blue underline-offset-4 hover:underline cursor-pointer"
+                className="inline-flex min-h-[44px] items-center self-start rounded-md font-body text-body-sm font-semibold text-navy-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
               >
                 Editar mensagem
               </button>
@@ -336,7 +337,7 @@ export function WhatsAppModal({
                         type="button"
                         onClick={() => setPeriod(option)}
                         aria-pressed={selected}
-                        className={`min-h-[42px] rounded-md border px-3 font-body text-label-sm transition-colors cursor-pointer ${
+                        className={`min-h-[44px] rounded-md border px-3 font-body text-label-sm transition-colors cursor-pointer ${
                           selected
                             ? 'border-navy-blue bg-navy-tint text-navy-blue'
                             : 'border-outline-soft bg-surface-soft text-graphite-muted hover:bg-surface-muted hover:text-graphite-ink'
@@ -386,21 +387,33 @@ export function WhatsAppModal({
                 </p>
               )}
 
-              <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center sm:justify-end">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-outline-strong bg-surface-card px-5 font-body text-label-lg text-graphite-ink transition-colors hover:bg-surface-muted cursor-pointer"
+              <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                <a
+                  href={`https://wa.me/${whatsappNumber || CLINIC_INFO.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-md font-body text-body-sm font-medium text-navy-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue sm:self-auto"
                 >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-navy-blue px-6 font-body text-label-lg text-on-navy-blue transition-opacity hover:opacity-90 cursor-pointer"
-                >
-                  <MessageCircle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                  <span>Preparar mensagem</span>
-                </button>
+                  <span>Prefere abrir o WhatsApp direto sem preencher?</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-outline-strong bg-surface-card px-5 font-body text-label-lg text-graphite-ink transition-colors hover:bg-surface-muted cursor-pointer"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-navy-blue px-6 font-body text-label-lg text-on-navy-blue transition-opacity hover:opacity-90 cursor-pointer"
+                  >
+                    <MessageCircle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                    <span>Preparar mensagem</span>
+                  </button>
+                </div>
               </div>
             </div>
           )}

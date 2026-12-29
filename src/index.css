@@ -9,7 +9,7 @@
   --color-graphite-ink: #171B26;
   --color-graphite-muted: #434653;
   --color-outline-soft: #E6E2DA;
-  --color-outline-strong: #C9C6BF;
+  --color-outline-strong: #8D8A82;
 
   --color-navy-blue: #051259;
   --color-on-navy-blue: #FFFFFF;
@@ -148,7 +148,7 @@
 
 .text-label-sm {
   font-family: var(--font-body);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.38;
   letter-spacing: 0.01em;
   font-weight: 600;
@@ -156,7 +156,59 @@
 
 .text-mono-sm {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   font-weight: 500;
+}
+
+@media (forced-colors: active) {
+  button,
+  a,
+  article,
+  input,
+  select,
+  textarea {
+    border: 1px solid ButtonText;
+  }
+
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  header,
+  nav,
+  button,
+  [role="dialog"],
+  .no-print {
+    display: none !important;
+  }
+
+  section,
+  article,
+  footer {
+    break-inside: avoid;
+    border-color: #CCCCCC !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75rem;
+    word-break: break-all;
+  }
 }

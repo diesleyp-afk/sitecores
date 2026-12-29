@@ -16,9 +16,10 @@ const NAV_LINKS = [
 export function Header({ onOpenContact }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
+  const [logoFailed, setLogoFailed] = useState(false);
 
   useEffect(() => {
-    const sectionIds = ['servicos', 'salas', 'para-psicologos', 'faq'];
+    const sectionIds = ['servicos', 'grupos', 'salas', 'para-psicologos', 'faq'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -60,13 +61,20 @@ export function Header({ onOpenContact }: HeaderProps) {
           aria-label="Clínica Cores — voltar ao topo"
           className="inline-flex min-h-[44px] shrink-0 items-center rounded-md py-0.5 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground md:pr-2"
         >
-          <img
-            src={CLINIC_INFO.logoImage}
-            alt={CLINIC_INFO.logoAlt}
-            width={143}
-            height={48}
-            className="h-10 w-auto object-contain sm:h-11"
-          />
+          {logoFailed ? (
+            <span className="font-headline text-[20px] leading-none font-bold whitespace-nowrap text-navy-blue sm:text-[22px]">
+              {CLINIC_INFO.name}
+            </span>
+          ) : (
+            <img
+              src={CLINIC_INFO.logoHeaderImage}
+              alt={CLINIC_INFO.logoAlt}
+              width={132}
+              height={44}
+              onError={() => setLogoFailed(true)}
+              className="h-10 w-auto object-contain sm:h-11"
+            />
+          )}
         </a>
 
         {/* Desktop navigation */}
