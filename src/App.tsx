@@ -132,12 +132,18 @@ export default function App() {
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="flex flex-col gap-5 lg:col-span-6 lg:gap-6">
-              <div className="inline-flex items-center gap-2 self-start rounded-full border border-outline-soft bg-surface-card px-3 py-1 md:px-4">
-                <MapPin className="h-4 w-4 text-warm-amber md:h-[18px] md:w-[18px]" aria-hidden="true" />
+              <a
+                href={CLINIC_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir localização da Clínica Cores no Google Maps"
+                className="inline-flex items-center gap-2 self-start rounded-full border border-outline-soft bg-surface-card px-3 py-1 transition-colors duration-120 ease-out hover:border-navy-border hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground md:px-4"
+              >
+                <MapPin className="h-4 w-4 shrink-0 text-warm-amber md:h-[18px] md:w-[18px]" aria-hidden="true" />
                 <span className="font-body text-label-sm text-graphite-ink">
                   {CLINIC_INFO.locationShort}
                 </span>
-              </div>
+              </a>
 
               <h1 className="text-display-lg text-graphite-ink text-balance">
                 Cuidado psicológico baseado em evidências, no seu ritmo.

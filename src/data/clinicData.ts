@@ -60,8 +60,8 @@ export const CLINIC_INFO = {
   name: 'Clínica Cores',
   tagline: 'Psicologia e Neurodivergência',
   fullTagline: 'Psicologia, Neurodivergência e Convivência',
-  locationShort: 'Bacacheri · Curitiba, PR',
-  addressOfficial: 'Av. Paraná, 1634 · Sala 10 · Bacacheri, Curitiba — PR',
+  locationShort: 'Av. Paraná, 1634 · Bacacheri, Curitiba',
+  addressOfficial: 'Av. Paraná, 1634 · Sala 10 · Bacacheri, Curitiba — PR · CEP 82510-000',
   locationReference:
     'Fácil acesso no Bacacheri, em ambiente tranquilo preparado para conforto sensorial e privacidade.',
   hours: 'Segunda a sexta, das 8h às 20h · Sábados mediante agendamento',
@@ -73,7 +73,10 @@ export const CLINIC_INFO = {
   whatsappDisplay: '(41) 99814-7938',
   instagramUrl: 'https://www.instagram.com/clinica_cores/',
   instagramHandle: '@clinica_cores',
-  mapsUrl: 'https://maps.google.com/?q=Av.+Paran%C3%A1,+1634,+Bacacheri,+Curitiba,+PR',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Cores+Interven%C3%A7%C3%A3o+Comportamental,+Av.+Paran%C3%A1,+1634,+Bacacheri,+Curitiba+-+PR,+82510-000',
+  directionsUrl:
+    'https://www.google.com/maps/dir/?api=1&destination=Cl%C3%ADnica+Cores+Interven%C3%A7%C3%A3o+Comportamental,+Av.+Paran%C3%A1,+1634,+Bacacheri,+Curitiba+-+PR,+82510-000',
   heroImage: './images/hero-clinica-cores.jpg',
   heroImageAlt:
     'Espaço de acolhimento da Clínica Cores no Bacacheri com luz natural quente, poltronas confortáveis, madeira natural e plantas.',

@@ -30,12 +30,17 @@ export function Footer({ onOpenContact }: FooterProps) {
             </p>
 
             <div className="flex flex-col gap-1.5">
-              <div className="flex items-start gap-2 text-graphite-ink">
+              <a
+                href={CLINIC_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-start gap-2 rounded-md text-graphite-ink underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue"
+              >
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-navy-blue" aria-hidden="true" />
                 <span className="font-body text-body-md text-graphite-ink">
                   {CLINIC_INFO.addressOfficial}
                 </span>
-              </div>
+              </a>
               <div className="flex items-start gap-2 text-graphite-muted">
                 <Clock className="mt-0.5 h-5 w-5 shrink-0 text-warm-amber" aria-hidden="true" />
                 <span className="font-body text-body-sm text-graphite-muted">
@@ -68,10 +73,10 @@ export function Footer({ onOpenContact }: FooterProps) {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="flex flex-col justify-between gap-4 rounded-lg border border-outline-soft bg-cream-ground p-5 sm:flex-row sm:items-center md:p-6">
+            <div className="flex flex-col justify-between gap-4 rounded-lg border border-outline-soft bg-cream-ground p-5 md:p-6">
               <div className="flex flex-col gap-1">
                 <span className="font-body text-label-sm text-navy-blue">
-                  Localização · Mapa de acesso
+                  Localização · Google Maps
                 </span>
                 <p className="font-body text-title-md text-graphite-ink">
                   {CLINIC_INFO.addressOfficial}
@@ -80,15 +85,26 @@ export function Footer({ onOpenContact }: FooterProps) {
                   {CLINIC_INFO.locationReference}
                 </p>
               </div>
-              <a
-                href={CLINIC_INFO.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-outline-strong bg-surface-card px-4 py-2 font-body text-label-lg whitespace-nowrap text-graphite-ink transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground"
-              >
-                <MapIcon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                <span>Ver no Google Maps</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <a
+                  href={CLINIC_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-outline-strong bg-surface-card px-4 py-2 font-body text-label-lg whitespace-nowrap text-graphite-ink transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground"
+                >
+                  <MapIcon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                  <span>Abrir no Google Maps</span>
+                </a>
+                <a
+                  href={CLINIC_INFO.directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-outline-soft bg-surface-soft px-4 py-2 font-body text-label-sm whitespace-nowrap text-navy-blue transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground"
+                >
+                  <MapPin className="h-[16px] w-[16px] shrink-0" aria-hidden="true" />
+                  <span>Como chegar</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
