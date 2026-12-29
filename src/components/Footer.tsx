@@ -14,20 +14,19 @@ export function Footer({ onOpenContact }: FooterProps) {
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-12 md:px-6">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-5">
-            <div className="inline-flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full bg-terracotta-red md:h-3 md:w-3" />
-                <span className="h-2.5 w-2.5 rounded-full bg-navy-blue md:h-3 md:w-3" />
-                <span className="h-2.5 w-2.5 rounded-full bg-warm-amber md:h-3 md:w-3" />
-              </span>
-              <span className="font-headline text-headline-sm text-graphite-ink">
-                {CLINIC_INFO.name}
-              </span>
+            <div className="flex flex-col items-start gap-2">
+              <img
+                src={CLINIC_INFO.logoImage}
+                alt={CLINIC_INFO.logoAlt}
+                width={176}
+                height={59}
+                loading="lazy"
+                className="h-14 w-auto object-contain"
+              />
+              <p className="font-body text-label-lg tracking-wide text-navy-blue">
+                {CLINIC_INFO.logoSubtitle}
+              </p>
             </div>
-
-            <p className="font-body text-body-md text-graphite-muted">
-              {CLINIC_INFO.fullTagline}
-            </p>
 
             <div className="flex flex-col gap-1.5">
               <a

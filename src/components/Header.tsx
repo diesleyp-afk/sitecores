@@ -57,16 +57,16 @@ export function Header({ onOpenContact }: HeaderProps) {
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-2 px-4 py-3 md:gap-4 md:px-6 md:py-4">
         <a
           href="#topo"
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-md pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground md:gap-2.5 md:pr-2"
+          aria-label="Clínica Cores — voltar ao topo"
+          className="inline-flex min-h-[44px] shrink-0 items-center rounded-md py-0.5 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground md:pr-2"
         >
-          <span className="inline-flex items-center gap-1" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-terracotta-red md:h-3 md:w-3" />
-            <span className="h-2.5 w-2.5 rounded-full bg-navy-blue md:h-3 md:w-3" />
-            <span className="h-2.5 w-2.5 rounded-full bg-warm-amber md:h-3 md:w-3" />
-          </span>
-          <span className="font-headline text-[19px] leading-none font-bold whitespace-nowrap text-graphite-ink sm:text-[22px]">
-            {CLINIC_INFO.name}
-          </span>
+          <img
+            src={CLINIC_INFO.logoImage}
+            alt={CLINIC_INFO.logoAlt}
+            width={143}
+            height={48}
+            className="h-10 w-auto object-contain sm:h-11"
+          />
         </a>
 
         {/* Desktop navigation */}

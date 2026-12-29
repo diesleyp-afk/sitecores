@@ -77,6 +77,9 @@ export const CLINIC_INFO = {
     'https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Cores+Interven%C3%A7%C3%A3o+Comportamental,+Av.+Paran%C3%A1,+1634,+Bacacheri,+Curitiba+-+PR,+82510-000',
   directionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=Cl%C3%ADnica+Cores+Interven%C3%A7%C3%A3o+Comportamental,+Av.+Paran%C3%A1,+1634,+Bacacheri,+Curitiba+-+PR,+82510-000',
+  logoImage: './images/logo-clinica-cores.png',
+  logoAlt: 'Logo oficial da Clínica Cores',
+  logoSubtitle: 'Psicologia e Habilidades Sociais',
   heroImage: './images/hero-clinica-cores.jpg',
   heroImageAlt:
     'Espaço de acolhimento da Clínica Cores no Bacacheri com luz natural quente, poltronas confortáveis, madeira natural e plantas.',
