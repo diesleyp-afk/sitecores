@@ -267,7 +267,7 @@ export default function App() {
               Conheça nossas salas
             </h2>
             <p className="font-body text-body-lg text-graphite-muted text-pretty">
-              Três ambientes preparados no Bacacheri com iluminação confortável, acústica cuidadosa e identidade própria.
+              Três ambientes no Bacacheri preparados para receber todas as faixas etárias e tipos de atendimento — o que muda entre as salas são o mobiliário e os equipamentos disponíveis.
             </p>
           </div>
 
@@ -381,7 +381,7 @@ export default function App() {
                   </h3>
                 </div>
                 <p className="font-body text-body-md text-graphite-muted text-pretty">
-                  Acompanhamento técnico de casos e prática clínica baseada em evidências.
+                  Supervisão individual, em grupo e intervisão colegial não-punitiva baseada em evidências, com casos 100% anonimizados (LGPD/CFP).
                 </p>
                 <button
                   type="button"
@@ -401,7 +401,7 @@ export default function App() {
                   </h3>
                 </div>
                 <p className="font-body text-body-md text-graphite-muted text-pretty">
-                  Estrutura pronta no Bacacheri para profissionais da saúde mental atenderem com conforto e privacidade.
+                  Cessão de infraestrutura pronta no Bacacheri para profissionais parceiros (hora avulsa, turnos fixos de 4h semanais ou sábados sob agendamento), com acesso à intervisão semanal.
                 </p>
                 <button
                   type="button"
@@ -416,7 +416,7 @@ export default function App() {
 
             <footer className="flex flex-col justify-between gap-4 border-t border-outline-soft pt-5 sm:flex-row sm:items-center">
               <p className="font-body text-body-sm text-graphite-muted">
-                Turnos flexíveis por hora ou período, com recepção acolhedora e internet dedicada.
+                Condições comerciais detalhadas são informadas individualmente no WhatsApp, sem compromisso.
               </p>
               <button
                 type="button"

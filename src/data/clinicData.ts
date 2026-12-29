@@ -64,8 +64,8 @@ export const CLINIC_INFO = {
   addressOfficial: 'Av. Paraná, 1634 · Sala 10 · Bacacheri, Curitiba — PR · CEP 82510-000',
   locationReference:
     'Fácil acesso no Bacacheri, em ambiente tranquilo preparado para conforto sensorial e privacidade.',
-  hours: 'Segunda a sexta, das 8h às 20h · Sábados mediante agendamento',
-  hoursShort: 'Seg a sex, 8h às 20h · Sábados sob agendamento',
+  hours: 'Segunda a sexta, das 08h às 20h · Sábados das 08h às 17h (mediante agendamento)',
+  hoursShort: 'Seg a sex, 08h–20h · Sábados 08h–17h (sob agendamento)',
   crp: 'Clínica Cores · Resp. Técnico: Diesley Patrick Moraes — CRP 08/30225 · CNPJ 45.160.147/0001-87',
   ethicsNote:
     'Atuação em conformidade com o Código de Ética Profissional do Psicólogo (sem promessas de cura ou garantia de resultados), Resoluções CFP nº 31/2022 e nº 06/2019 e proteção de dados conforme a LGPD.',
@@ -105,9 +105,9 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'psicoterapia-individual',
     title: 'Psicoterapia Individual',
-    subtitle: 'Crianças, adolescentes e adultos',
+    subtitle: 'Crianças, adolescentes e adultos (18+)',
     description:
-      'Acompanhamento clínico baseado em evidências para crianças, adolescentes e adultos, respeitando o perfil sensorial e o ritmo de cada pessoa.',
+      'Acompanhamento clínico baseado em evidências (ABA, ACT e terapias contextuais), respeitando o perfil sensorial, a autonomia e o ritmo de cada pessoa.',
     accent: 'navy',
     icon: 'brain',
     topicId: 'psicoterapia',
@@ -117,7 +117,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Avaliação Neuropsicológica',
     subtitle: 'Realizada exclusivamente por psicólogos com registro ativo no CRP',
     description:
-      'Investigação clínica detalhada e devolutiva clara para famílias e escolas, realizada exclusivamente por psicólogos com registro ativo no CRP.',
+      'Iniciada com anamnese prévia para mapear a história clínica antes do plano de avaliação (incluindo protocolo ADOS-2 quando indicado), com devolutiva clara para famílias e escolas.',
     accent: 'terracotta',
     icon: 'clipboard',
     topicId: 'avaliacao',
@@ -125,9 +125,9 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'grupos-habilidades-sociais',
     title: 'Grupos de Habilidades Sociais',
-    subtitle: 'Convivência e autonomia em pequenos grupos',
+    subtitle: 'Infantil, adolescente e adulto · inclui RPG em Cores',
     description:
-      'Encontros em pequenos grupos com oportunidade de praticar convivência, comunicação e autonomia em ambiente seguro.',
+      'Espaços estruturados e seguros — incluindo encontros de RPG em Cores — para praticar interação social, comunicação e autonomia sem punição.',
     accent: 'amber',
     icon: 'users',
     topicId: 'grupos',
@@ -138,7 +138,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Saúde Mental para Escolas e Empresas',
     subtitle: 'Plano de adaptação escolar (PEI) e saúde mental no trabalho (norma NR-1)',
     description:
-      'Palestras, apoio ao plano de adaptação escolar (PEI) e programas de saúde mental no trabalho (norma NR-1).',
+      'Acompanhamento pedagógico em rotina e plano de adaptação escolar (PEI), além de palestras e programas de saúde mental no trabalho (norma NR-1).',
     accent: 'neutral',
     icon: 'school',
     topicId: 'escolas-empresas',
@@ -150,73 +150,76 @@ export const ROOMS: RoomItem[] = [
     id: 'sala-vermelha',
     name: 'Sala Vermelha',
     shortCaption:
-      'Sala Vermelha — mobiliário baixo, tapete macio e iluminação natural suave para brincar e conviver.',
+      'Sala Vermelha — piso de madeira acolhedor, duas poltronas claras, escrivaninha, estante e iluminação quente.',
     description:
-      'Espaço amplo e acolhedor preparado para atendimentos lúdicos, infantis e grupos.',
+      'Recebe todas as faixas etárias e atendimentos, equipada com duas poltronas claras, escrivaninha, estante e iluminação quente.',
     accent: 'terracotta',
     image: './images/sala-vermelha.jpg',
     imageAlt:
-      'Sala Vermelha da Clínica Cores: espaço amplo com estantes de madeira em altura acessível, almofadas em tom terracota e iluminação natural suave.',
+      'Sala Vermelha da Clínica Cores: espaço acolhedor preparado para diferentes faixas etárias com iluminação suave e conforto sensorial.',
     idealFor: [
-      'Psicoterapia infantil e lúdica',
-      'Grupos de habilidades sociais',
-      'Oficinas de convivência em pequenos grupos',
+      'Atendimentos clínicos para todas as faixas etárias',
+      'Psicoterapia, acolhimento familiar e consultas em poltronas',
+      'Sessões que pedem iluminação quente e mesa de apoio',
     ],
     sensoryDetails: [
-      'Estantes de madeira em altura acessível para autonomia da criança',
-      'Tapete macio e almofadas em tecido natural',
-      'Iluminação natural difusa com cortinas em linho',
+      'Piso de madeira acolhedor e destaque em tom terracota',
+      'Duas poltronas claras confortáveis, escrivaninha e estante',
+      'Iluminação quente regulável e ambiente reservado',
     ],
-    capacity: 'Até 6 pessoas em atividades de grupo',
-    availabilityNote: 'Disponível para atendimentos da clínica e sublocação em horários livres.',
+    capacity: 'Todas as faixas etárias · atendimento individual, família ou pequenos grupos',
+    availabilityNote:
+      'Disponível para atendimentos da clínica e coworking clínico (hora avulsa, turnos fixos de 4h ou sábados sob agendamento).',
   },
   {
     id: 'sala-azul',
     name: 'Sala Azul',
     shortCaption:
-      'Sala Azul — poltronas confortáveis e luz indireta regulável para sessões tranquilas.',
+      'Sala Azul — painéis acústicos em azul-marinho, mesa ergonômica ampla, armários organizados e luz natural.',
     description:
-      'Ambiente sereno de iluminação confortável para psicoterapia de jovens, adultos e avaliações.',
+      'Recebe todas as faixas etárias e atendimentos, equipada com painéis acústicos em azul-marinho, mesa ergonômica ampla e luz natural.',
     accent: 'navy',
     image: './images/sala-azul.jpg',
     imageAlt:
-      'Sala Azul da Clínica Cores: consultório sereno com duas poltronas confortáveis, luminária de luz indireta e detalhes em azul-marinho.',
+      'Sala Azul da Clínica Cores: consultório sereno com conforto acústico, iluminação equilibrada e detalhes em azul-marinho.',
     idealFor: [
-      'Psicoterapia de adolescentes e adultos',
-      'Sessões de avaliação neuropsicológica',
-      'Atendimentos com preferência por baixa estimulação visual',
+      'Atendimentos clínicos para todas as faixas etárias',
+      'Avaliação neuropsicológica e atividades em mesa ampla',
+      'Supervisão clínica e encontros com baixa estimulação visual',
     ],
     sensoryDetails: [
-      'Duas poltronas ergonômicas de apoio confortável',
-      'Luminária de luz indireta regulável',
-      'Acústica cuidadosa e ambiente reservado',
+      'Painéis acústicos em azul-marinho para maior conforto sonoro',
+      'Mesa ergonômica ampla e armários organizados',
+      'Luz natural equilibrada e internet dedicada para sessões híbridas',
     ],
-    capacity: 'Atendimento individual ou dupla (até 3 pessoas)',
-    availabilityNote: 'Disponível por hora ou período fixo para profissionais da saúde mental.',
+    capacity: 'Todas as faixas etárias · atendimento individual, dupla ou supervisão',
+    availabilityNote:
+      'Disponível por hora avulsa, turnos fixos de 4h semanais ou sábados sob agendamento.',
   },
   {
     id: 'sala-amarela',
     name: 'Sala Amarela',
     shortCaption:
-      'Sala Amarela — mesa de apoio, luz natural e atmosfera acolhedora para famílias e supervisões.',
+      'Sala Amarela — revestimento acolchoado suave, tapete sensorial modular, mesinha infantil, almofadas e estante em madeira âmbar.',
     description:
-      'Espaço versátil e luminoso para atendimento clínico, orientação parental e supervisão.',
+      'Recebe todas as faixas etárias e atendimentos, equipada com tapete sensorial modular, revestimento acolchoado, almofadas e recursos lúdicos.',
     accent: 'amber',
     image: './images/sala-amarela.jpg',
     imageAlt:
-      'Sala Amarela da Clínica Cores: sala luminosa com mesa de madeira natural, cadeiras ergonômicas, plantas e detalhes em âmbar quente.',
+      'Sala Amarela da Clínica Cores: ambiente luminoso com recursos sensoriais, madeira em tom âmbar e conforto para todas as idades.',
     idealFor: [
-      'Orientação parental e acolhimento familiar',
-      'Devolutivas e reuniões escolares',
-      'Supervisão clínica ("O Bom Psicólogo")',
+      'Atendimentos para todas as faixas etárias, com recursos lúdicos e sensoriais',
+      'Intervenção comportamental, orientação familiar e atividades no tapete',
+      'Grupos de habilidades sociais e dinâmicas em movimento',
     ],
     sensoryDetails: [
-      'Mesa ampla em madeira natural e cadeiras ergonômicas',
-      'Luz natural suave em paleta quente e equilibrada',
-      'Internet dedicada para sessões híbridas e supervisões',
+      'Revestimento acolchoado suave e tapete sensorial modular',
+      'Mesinha infantil, almofadas e estante em madeira âmbar',
+      'Iluminação suave e circulação livre para conforto sensorial',
     ],
-    capacity: 'Até 6 pessoas ao redor da mesa',
-    availabilityNote: 'Ideal para reuniões clínicas, devolutivas e supervisões presenciais.',
+    capacity: 'Todas as faixas etárias · atendimento individual, família ou pequenos grupos',
+    availabilityNote:
+      'Disponível para atendimentos da clínica e profissionais parceiros em horários livres.',
   },
 ];
 
@@ -226,6 +229,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Como funciona o primeiro contato?',
     answer:
       'O atendimento pelo WhatsApp é 100% humano, sem robôs ou mensagens automáticas apressadas. Você conversa diretamente com a nossa equipe para tirar dúvidas sobre horários, perfil do atendimento e acessibilidade antes de agendar.',
+  },
+  {
+    id: 'agenda-neuroafirmativa',
+    question: 'E se no dia da sessão houver sobrecarga sensorial ou chuva forte?',
+    answer:
+      'Trabalhamos com agenda neuroafirmativa: quando aplicável ao atendimento, é possível converter a sessão presencial para vídeo com até 2 horas de antecedência em dias de sobrecarga sensorial, chuva forte ou imprevisto logístico.',
   },
   {
     id: 'recibo-nota-fiscal',
