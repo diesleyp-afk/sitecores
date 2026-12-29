@@ -84,7 +84,10 @@ export const CLINIC_INFO = {
   logoSubtitle: 'Psicologia e Habilidades Sociais',
   heroImage: './images/hero-clinica-cores.jpg',
   heroImageAlt:
-    'Espaço de acolhimento da Clínica Cores no Bacacheri com luz natural quente, poltronas confortáveis, madeira natural e plantas.',
+    'Espaço real de convivência e acolhimento da Clínica Cores no Bacacheri, com mural colorido nas cores da marca, rede sobre tatame, sofá confortável, plantas, livros e portas das salas Azul e Amarela.',
+  hallwayImage: './images/corredor-salas-clinica-cores.jpg',
+  hallwayImageAlt:
+    'Foto real da área central da Clínica Cores no Bacacheri mostrando os batentes coloridos de acesso às Salas Vermelha, Azul e Amarela.',
 };
 
 export const STRUCTURE_VIDEO: StructureVideoConfig = {

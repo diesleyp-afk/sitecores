@@ -69,10 +69,10 @@ export function Header({ onOpenContact }: HeaderProps) {
             <img
               src={CLINIC_INFO.logoHeaderImage}
               alt={CLINIC_INFO.logoAlt}
-              width={132}
-              height={44}
+              width={144}
+              height={48}
               onError={() => setLogoFailed(true)}
-              className="h-10 w-auto object-contain sm:h-11"
+              className="h-11 w-auto object-contain md:h-12"
             />
           )}
         </a>

@@ -42,11 +42,11 @@ export function Footer({ onOpenContact }: FooterProps) {
                         : CLINIC_INFO.logoHeaderImage
                     }
                     alt={CLINIC_INFO.logoAlt}
-                    width={167}
-                    height={56}
+                    width={248}
+                    height={96}
                     loading="lazy"
                     onError={handleLogoError}
-                    className="h-14 w-auto object-contain"
+                    className="h-20 w-auto object-contain sm:h-24"
                   />
                   {logoStage === 'header' && (
                     <p className="font-body text-label-lg tracking-wide text-navy-blue">

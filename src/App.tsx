@@ -184,7 +184,7 @@ export default function App() {
                 />
                 <figcaption className="flex items-center justify-between gap-4 px-1 pt-3 md:pt-4">
                   <span className="font-body text-body-sm text-graphite-muted">
-                    Espaço pensado para conforto sensorial, luz natural e acolhimento tranquilo.
+                    Espaço real de convivência na sede do Bacacheri — mural colorido, rede, sofá e acesso tranquilo às salas.
                   </span>
                   <span className="hidden shrink-0 items-center gap-1.5 sm:inline-flex" aria-hidden="true">
                     <span className="h-2.5 w-2.5 rounded-full bg-terracotta-red" />
@@ -270,6 +270,35 @@ export default function App() {
               Três ambientes preparados no Bacacheri com iluminação confortável, acústica cuidadosa e identidade própria.
             </p>
           </div>
+
+          <figure className="mb-6 overflow-hidden rounded-xl border border-outline-soft bg-surface-card p-3 md:mb-8 md:p-4">
+            <ClinicImage
+              src={CLINIC_INFO.hallwayImage}
+              alt={CLINIC_INFO.hallwayImageAlt}
+              fallbackLabel="Acesso às Salas Vermelha, Azul e Amarela"
+              fallbackTone="navy"
+              className="h-52 w-full rounded-lg object-cover sm:h-72 md:h-80"
+            />
+            <figcaption className="flex flex-wrap items-center justify-between gap-3 px-1 pt-3 md:pt-4">
+              <span className="font-body text-body-sm text-graphite-muted">
+                Foto real da área central na Av. Paraná, 1634 — as portas identificadas por cor facilitam a orientação e dão previsibilidade desde a chegada.
+              </span>
+              <span className="inline-flex items-center gap-2 font-body text-label-sm text-graphite-ink">
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-full bg-terracotta-red" aria-hidden="true" />
+                  Vermelha
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-full bg-navy-blue" aria-hidden="true" />
+                  Azul
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-full bg-warm-amber" aria-hidden="true" />
+                  Amarela
+                </span>
+              </span>
+            </figcaption>
+          </figure>
 
           <div className="grid grid-cols-1 items-stretch gap-4 md:gap-6 lg:grid-cols-3">
             {ROOMS.map((room) => {
