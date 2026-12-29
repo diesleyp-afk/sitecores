@@ -254,7 +254,7 @@ export function WhatsAppModal({
                 {copied ? (
                   <>
                     <Check className="h-[18px] w-[18px] text-navy-blue" aria-hidden="true" />
-                    <span>Copiada</span>
+                    <span>Texto copiado</span>
                   </>
                 ) : (
                   <>
@@ -433,7 +433,7 @@ export function WhatsAppModal({
                   rel="noopener noreferrer"
                   className="font-semibold text-navy-blue underline underline-offset-2"
                 >
-                  WhatsApp em branco
+                  WhatsApp sem mensagem pronta
                 </a>
                 .
               </p>

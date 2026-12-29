@@ -64,8 +64,8 @@ export const CLINIC_INFO = {
   addressOfficial: 'Av. Paraná, 1634 · Sala 10 · Bacacheri, Curitiba — PR · CEP 82510-000',
   locationReference:
     'Fácil acesso no Bacacheri, em ambiente tranquilo preparado para conforto sensorial e privacidade.',
-  hours: 'Segunda a sexta, das 08h às 20h · Sábados das 08h às 17h (mediante agendamento)',
-  hoursShort: 'Seg a sex, 08h–20h · Sábados 08h–17h (sob agendamento)',
+  hours: 'Segunda a sexta, das 8h às 20h · Sábados, das 8h às 17h (mediante agendamento)',
+  hoursShort: 'Seg a sex, 8h–20h · Sábados, 8h–17h (sob agendamento)',
   crp: 'Clínica Cores · Resp. Técnico: Diesley Patrick Moraes — CRP 08/30225 · CNPJ 45.160.147/0001-87',
   ethicsNote:
     'Atuação em conformidade com o Código de Ética Profissional do Psicólogo (sem promessas de cura ou garantia de resultados), Resoluções CFP nº 31/2022 e nº 06/2019 e proteção de dados conforme a LGPD.',
@@ -105,7 +105,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'psicoterapia-individual',
     title: 'Psicoterapia Individual',
-    subtitle: 'Crianças, adolescentes e adultos (18+)',
+    subtitle: 'Crianças, adolescentes e adultos',
     description:
       'Acompanhamento clínico baseado em evidências (ABA, ACT e terapias contextuais), respeitando o perfil sensorial, a autonomia e o ritmo de cada pessoa.',
     accent: 'navy',
@@ -127,7 +127,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'Grupos de Habilidades Sociais',
     subtitle: 'Infantil, adolescente e adulto · inclui RPG em Cores',
     description:
-      'Espaços estruturados e seguros — incluindo encontros de RPG em Cores — para praticar interação social, comunicação e autonomia sem punição.',
+      'Espaços estruturados e acolhedores — incluindo encontros de RPG em Cores — para praticar interação social, comunicação e autonomia de forma leve e sem julgamentos.',
     accent: 'amber',
     icon: 'users',
     topicId: 'grupos',
@@ -136,9 +136,9 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'saude-mental-escolas-empresas',
     title: 'Saúde Mental para Escolas e Empresas',
-    subtitle: 'Plano de adaptação escolar (PEI) e saúde mental no trabalho (norma NR-1)',
+    subtitle: 'Adaptação escolar (PEI) e saúde mental no trabalho (NR-1)',
     description:
-      'Acompanhamento pedagógico em rotina e plano de adaptação escolar (PEI), além de palestras e programas de saúde mental no trabalho (norma NR-1).',
+      'Orientação sobre rotina e inclusão escolar junto a famílias e educadores, além de palestras e programas de promoção de saúde mental para equipes corporativas.',
     accent: 'neutral',
     icon: 'school',
     topicId: 'escolas-empresas',
@@ -150,22 +150,22 @@ export const ROOMS: RoomItem[] = [
     id: 'sala-vermelha',
     name: 'Sala Vermelha',
     shortCaption:
-      'Sala Vermelha — piso de madeira acolhedor, duas poltronas claras, escrivaninha, estante e iluminação quente.',
+      'Tapete sensorial em EVA, bola suíça, prateleiras acessíveis e nichos vermelhos.',
     description:
-      'Recebe todas as faixas etárias e atendimentos, equipada com duas poltronas claras, escrivaninha, estante e iluminação quente.',
+      'Aberta a todas as faixas etárias, combina circulação livre, iluminação suave e recursos de regulação corporal — como tapete sensorial modular, bola suíça e materiais lúdicos ao alcance.',
     accent: 'terracotta',
     image: './images/sala-vermelha.jpg',
     imageAlt:
-      'Sala Vermelha da Clínica Cores: espaço acolhedor preparado para diferentes faixas etárias com iluminação suave e conforto sensorial.',
+      'Foto real da Sala Vermelha da Clínica Cores: espaço com tapete sensorial modular colorido em EVA, bola suíça azul, prateleiras acessíveis com materiais lúdicos e sensoriais, estante organizada, nichos hexagonais vermelhos e iluminação suave.',
     idealFor: [
       'Atendimentos clínicos para todas as faixas etárias',
-      'Psicoterapia, acolhimento familiar e consultas em poltronas',
-      'Sessões que pedem iluminação quente e mesa de apoio',
+      'Intervenção comportamental, regulação sensorial e atividades no tapete',
+      'Sessões que utilizam bola suíça, recursos lúdicos e movimento livre',
     ],
     sensoryDetails: [
-      'Piso de madeira acolhedor e destaque em tom terracota',
-      'Duas poltronas claras confortáveis, escrivaninha e estante',
-      'Iluminação quente regulável e ambiente reservado',
+      'Tapete sensorial modular colorido (EVA) e bola suíça para regulação corporal',
+      'Prateleiras acessíveis com materiais lúdicos, livros e estante organizada',
+      'Nichos hexagonais vermelhos, iluminação suave e circulação livre',
     ],
     capacity: 'Todas as faixas etárias · atendimento individual, família ou pequenos grupos',
     availabilityNote:
@@ -175,24 +175,24 @@ export const ROOMS: RoomItem[] = [
     id: 'sala-azul',
     name: 'Sala Azul',
     shortCaption:
-      'Sala Azul — painéis acústicos em azul-marinho, mesa ergonômica ampla, armários organizados e luz natural.',
+      'Mesa ampla, estante de jogos e livros, quadro branco, mesinha auxiliar e persiana.',
     description:
-      'Recebe todas as faixas etárias e atendimentos, equipada com painéis acústicos em azul-marinho, mesa ergonômica ampla e luz natural.',
+      'Aberta a todas as faixas etárias, oferece mesa ampla e luz natural regulável por persiana para avaliações neuropsicológicas, grupos de habilidades sociais, jogos de tabuleiro e RPG em Cores.',
     accent: 'navy',
     image: './images/sala-azul.jpg',
     imageAlt:
-      'Sala Azul da Clínica Cores: consultório sereno com conforto acústico, iluminação equilibrada e detalhes em azul-marinho.',
+      'Foto real da Sala Azul da Clínica Cores: ambiente amplo com mesa branca grande e cadeiras, estante repleta de jogos de tabuleiro e livros, quadro branco na parede, mesinha auxiliar com tampo azul e janela com persiana.',
     idealFor: [
       'Atendimentos clínicos para todas as faixas etárias',
-      'Avaliação neuropsicológica e atividades em mesa ampla',
-      'Supervisão clínica e encontros com baixa estimulação visual',
+      'Avaliação neuropsicológica, supervisão clínica e atividades em mesa ampla',
+      'Grupos de habilidades sociais, jogos de tabuleiro e encontros de RPG em Cores',
     ],
     sensoryDetails: [
-      'Painéis acústicos em azul-marinho para maior conforto sonoro',
-      'Mesa ergonômica ampla e armários organizados',
-      'Luz natural equilibrada e internet dedicada para sessões híbridas',
+      'Mesa ampla com cadeiras confortáveis e mesinha auxiliar de apoio',
+      'Estante completa com jogos de tabuleiro, livros e armário fechado organizado',
+      'Quadro branco para apoio visual e luz natural regulável com persiana',
     ],
-    capacity: 'Todas as faixas etárias · atendimento individual, dupla ou supervisão',
+    capacity: 'Todas as faixas etárias · atendimento individual, supervisão ou grupos',
     availabilityNote:
       'Disponível por hora avulsa, turnos fixos de 4h semanais ou sábados sob agendamento.',
   },
@@ -200,22 +200,22 @@ export const ROOMS: RoomItem[] = [
     id: 'sala-amarela',
     name: 'Sala Amarela',
     shortCaption:
-      'Sala Amarela — revestimento acolchoado suave, tapete sensorial modular, mesinha infantil, almofadas e estante em madeira âmbar.',
+      'Duas poltronas confortáveis, armário, prateleiras com plantas e canto lúdico.',
     description:
-      'Recebe todas as faixas etárias e atendimentos, equipada com tapete sensorial modular, revestimento acolchoado, almofadas e recursos lúdicos.',
+      'Aberta a todas as faixas etárias, reúne iluminação quente e duas poltronas confortáveis em uma atmosfera calma, com plantas naturais e um canto lúdico organizado para acolher conversas no seu ritmo.',
     accent: 'amber',
     image: './images/sala-amarela.jpg',
     imageAlt:
-      'Sala Amarela da Clínica Cores: ambiente luminoso com recursos sensoriais, madeira em tom âmbar e conforto para todas as idades.',
+      'Foto real da Sala Amarela da Clínica Cores: consultório aconchegante com duas poltronas confortáveis, armário branco, prateleiras com plantas naturais, canto lúdico organizado com detalhes em amarelo e iluminação quente suave.',
     idealFor: [
-      'Atendimentos para todas as faixas etárias, com recursos lúdicos e sensoriais',
-      'Intervenção comportamental, orientação familiar e atividades no tapete',
-      'Grupos de habilidades sociais e dinâmicas em movimento',
+      'Atendimentos clínicos para todas as faixas etárias',
+      'Psicoterapia individual, conversas em poltronas e acolhimento familiar',
+      'Sessões que combinam conforto aconchegante e canto lúdico organizado',
     ],
     sensoryDetails: [
-      'Revestimento acolchoado suave e tapete sensorial modular',
-      'Mesinha infantil, almofadas e estante em madeira âmbar',
-      'Iluminação suave e circulação livre para conforto sensorial',
+      'Duas poltronas confortáveis com atmosfera calma e iluminação quente acolhedora',
+      'Armário branco fechado e prateleiras altas com plantas naturais',
+      'Canto lúdico organizado com materiais acessíveis e detalhes em amarelo',
     ],
     capacity: 'Todas as faixas etárias · atendimento individual, família ou pequenos grupos',
     availabilityNote:
@@ -238,9 +238,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'recibo-nota-fiscal',
-    question: 'A clínica emite recibo ou nota fiscal?',
+    question: 'A clínica atende por plano de saúde ou fornece documentos para reembolso?',
     answer:
-      'Sim. Os atendimentos são particulares e emitimos recibo ou nota fiscal com as informações necessárias para organização financeira ou solicitações de reembolso, conforme as regras de cada contrato.',
+      'No momento, não somos credenciados a planos de saúde e os atendimentos são realizados na modalidade particular. Porém, emitimos nota fiscal e os documentos complementares necessários (como declarações com identificação e CRP do psicólogo responsável) para que você possa solicitar reembolso junto ao seu plano, conforme as regras da sua operadora.',
   },
   {
     id: 'diferenca-clinico-oficinas',

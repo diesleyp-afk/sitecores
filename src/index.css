@@ -161,6 +161,134 @@
   font-weight: 500;
 }
 
+/* Modo Relaxante: suaviza as cores, reduz estímulo visual e torna a leitura mais leve */
+.relax-mode {
+  --color-cream-ground: #F5F1E8;
+  --color-surface-card: #FAF8F3;
+  --color-surface-soft: #F7F4EC;
+  --color-surface-muted: #ECE7DC;
+  --color-graphite-ink: #252932;
+  --color-graphite-muted: #4C505B;
+  --color-outline-soft: #DDD7CB;
+  --color-outline-strong: #8F8B82;
+
+  --color-navy-blue: #2F3B5C;
+  --color-on-navy-blue: #FAF8F3;
+  --color-navy-tint: #ECEEF3;
+  --color-navy-border: #D4D8E3;
+
+  --color-terracotta-red: #8A4540;
+  --color-on-terracotta-red: #FAF8F3;
+  --color-terracotta-tint: #F3EAE8;
+  --color-terracotta-border: #E0CEC9;
+
+  --color-warm-amber: #75532A;
+  --color-on-warm-amber: #FAF8F3;
+  --color-amber-tint: #F4EFE6;
+  --color-amber-border: #E2D7C4;
+
+  --color-primary: #2F3B5C;
+  --color-on-primary: #FAF8F3;
+  --color-surface: #F5F1E8;
+  --color-on-surface: #252932;
+}
+
+.relax-mode .organic-backdrop,
+.night-mode .organic-backdrop {
+  display: none !important;
+}
+
+.relax-mode img {
+  filter: saturate(0.55) brightness(0.98) contrast(0.95);
+  transition: filter 200ms ease-out;
+}
+
+.relax-mode .gm-style {
+  filter: saturate(0.45) contrast(0.95);
+}
+
+.relax-mode article,
+.relax-mode figure,
+.relax-mode button,
+.relax-mode a {
+  box-shadow: none !important;
+}
+
+.relax-mode h1,
+.relax-mode h2,
+.relax-mode h3 {
+  letter-spacing: -0.005em;
+  line-height: 1.28;
+}
+
+.relax-mode p,
+.relax-mode li {
+  line-height: 1.85;
+  letter-spacing: 0.018em;
+  word-spacing: 0.055em;
+}
+
+.relax-mode main p {
+  max-width: 62ch;
+}
+
+/* Modo Noturno: fundo escuro acolhedor sem preto puro (#000000) e alto contraste WCAG AA */
+.night-mode {
+  color-scheme: dark;
+  --color-cream-ground: #141824;
+  --color-surface-card: #1C2131;
+  --color-surface-soft: #22283A;
+  --color-surface-muted: #2A3147;
+  --color-graphite-ink: #F2EDE4;
+  --color-graphite-muted: #C8C3B9;
+  --color-outline-soft: #31384D;
+  --color-outline-strong: #69728C;
+
+  --color-navy-blue: #B8C8FF;
+  --color-on-navy-blue: #141824;
+  --color-navy-tint: #252E4A;
+  --color-navy-border: #43517D;
+
+  --color-terracotta-red: #F2A29B;
+  --color-on-terracotta-red: #141824;
+  --color-terracotta-tint: #3B2427;
+  --color-terracotta-border: #693E43;
+
+  --color-warm-amber: #F0C47C;
+  --color-on-warm-amber: #141824;
+  --color-amber-tint: #382D1F;
+  --color-amber-border: #6B5536;
+
+  --color-primary: #B8C8FF;
+  --color-on-primary: #141824;
+  --color-surface: #141824;
+  --color-on-surface: #F2EDE4;
+  --color-error: #FF9E99;
+}
+
+.night-mode img:not(.brand-logo) {
+  filter: brightness(0.86) contrast(0.96) saturate(0.9);
+  transition: filter 200ms ease-out;
+}
+
+.night-mode .brand-logo {
+  background-color: #FAF6EE;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+
+.night-mode .gm-style {
+  filter: brightness(0.82) contrast(0.95) saturate(0.85);
+}
+
+.night-mode .gm-style-iw-c p {
+  color: #171B26 !important;
+}
+
+.night-mode .gm-style-iw-c a {
+  color: #051259 !important;
+}
+
 @media (forced-colors: active) {
   .organic-backdrop {
     display: none !important;

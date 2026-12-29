@@ -1,15 +1,16 @@
 import { useState } from 'react';
-import { Camera, Clock, ExternalLink, Map as MapIcon, MapPin, MessageCircle } from 'lucide-react';
+import { Camera, Clock, ExternalLink, Map as MapIcon, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
 import { CLINIC_INFO, ContactTopicId } from '../data/clinicData';
 import { ClinicLocationMap } from './ClinicLocationMap';
 
 interface FooterProps {
   onOpenContact: (topic?: ContactTopicId) => void;
+  onOpenPrivacy: () => void;
 }
 
 type FooterLogoStage = 'complete' | 'header' | 'text';
 
-export function Footer({ onOpenContact }: FooterProps) {
+export function Footer({ onOpenContact, onOpenPrivacy }: FooterProps) {
   const [logoStage, setLogoStage] = useState<FooterLogoStage>('complete');
 
   const handleLogoError = () => {
@@ -47,7 +48,7 @@ export function Footer({ onOpenContact }: FooterProps) {
                     height={96}
                     loading="lazy"
                     onError={handleLogoError}
-                    className="h-20 w-auto object-contain sm:h-24"
+                    className="brand-logo h-20 w-auto object-contain sm:h-24"
                   />
                   {logoStage === 'header' && (
                     <p className="font-body text-label-lg tracking-wide text-navy-blue">
@@ -107,7 +108,7 @@ export function Footer({ onOpenContact }: FooterProps) {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-md font-body text-body-sm font-medium text-navy-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue"
               >
-                <span>Abrir WhatsApp direto agora</span>
+                <span>Ou abrir conversa direta no WhatsApp</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>
@@ -115,15 +116,18 @@ export function Footer({ onOpenContact }: FooterProps) {
 
           <div className="lg:col-span-7">
             <div className="flex flex-col justify-between gap-4 rounded-lg border border-outline-soft bg-cream-ground p-5 md:p-6">
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-body text-label-sm text-navy-blue">
-                  Localização · Google Maps
+                  Perfil oficial no Google · Bacacheri
                 </span>
-                <p className="font-body text-title-md text-graphite-ink">
+                <p className="font-headline text-[1.125rem] leading-snug font-semibold text-graphite-ink">
+                  Clínica Cores — Intervenção Comportamental
+                </p>
+                <p className="font-body text-body-sm text-graphite-ink">
                   {CLINIC_INFO.addressOfficial}
                 </p>
                 <p className="font-body text-body-sm text-graphite-muted">
-                  {CLINIC_INFO.locationReference}
+                  {CLINIC_INFO.hours}
                 </p>
               </div>
 
@@ -137,7 +141,7 @@ export function Footer({ onOpenContact }: FooterProps) {
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-outline-strong bg-surface-card px-4 py-2 font-body text-label-lg whitespace-nowrap text-graphite-ink transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground"
                 >
                   <MapIcon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                  <span>Abrir no Google Maps</span>
+                  <span>Ver perfil no Google</span>
                 </a>
                 <a
                   href={CLINIC_INFO.directionsUrl}
@@ -153,10 +157,20 @@ export function Footer({ onOpenContact }: FooterProps) {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-3 border-t border-outline-soft pt-6 lg:flex-row lg:items-center">
-          <p className="font-mono text-mono-sm tabular-nums text-graphite-ink">
-            {CLINIC_INFO.crp}
-          </p>
+        <div className="flex flex-col justify-between gap-4 border-t border-outline-soft pt-6 lg:flex-row lg:items-center">
+          <div className="flex flex-col gap-1.5">
+            <p className="font-mono text-mono-sm tabular-nums text-graphite-ink">
+              {CLINIC_INFO.crp}
+            </p>
+            <button
+              type="button"
+              onClick={onOpenPrivacy}
+              className="inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-md font-body text-label-sm text-navy-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
+            >
+              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Aviso de Privacidade (LGPD)</span>
+            </button>
+          </div>
           <p className="max-w-2xl font-body text-body-sm text-graphite-muted text-pretty">
             {CLINIC_INFO.ethicsNote}
           </p>

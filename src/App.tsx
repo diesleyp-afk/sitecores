@@ -23,9 +23,12 @@ import {
 } from './data/clinicData';
 import { ClinicImage } from './components/ClinicImage';
 import { FaqAccordion } from './components/FaqAccordion';
+import { FirstVisitGuide } from './components/FirstVisitGuide';
 import { Footer } from './components/Footer';
-import { Header } from './components/Header';
+import { Header, VisualMode } from './components/Header';
+import { InstagramShowcase } from './components/InstagramShowcase';
 import { OrganicBackdrop } from './components/OrganicBackdrop';
+import { PrivacyNoticeModal } from './components/PrivacyNoticeModal';
 import { RoomDetailModal } from './components/RoomDetailModal';
 import { StructureVideoCard } from './components/StructureVideoCard';
 import { WhatsAppModal } from './components/WhatsAppModal';
@@ -94,6 +97,23 @@ function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
   }
 }
 
+const VISUAL_MODE_STORAGE_KEY = 'clinica-cores:visual-mode';
+
+function readInitialVisualMode(): VisualMode {
+  try {
+    const saved = window.localStorage.getItem(VISUAL_MODE_STORAGE_KEY);
+    if (saved === 'relax' || saved === 'night' || saved === 'default') {
+      return saved;
+    }
+    if (window.localStorage.getItem('clinica-cores:calm-reading') === 'true') {
+      return 'relax';
+    }
+    return 'default';
+  } catch {
+    return 'default';
+  }
+}
+
 export default function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [contactTopic, setContactTopic] = useState<ContactTopicId>('psicoterapia');
@@ -101,6 +121,8 @@ export default function App() {
     'sem-preferencia',
   );
   const [selectedRoom, setSelectedRoom] = useState<RoomItem | null>(null);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [visualMode, setVisualMode] = useState<VisualMode>(readInitialVisualMode);
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
 
   useEffect(() => {
@@ -108,6 +130,24 @@ export default function App() {
     window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
     return () => window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
   }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('relax-mode', visualMode === 'relax');
+    root.classList.toggle('night-mode', visualMode === 'night');
+    return () => {
+      root.classList.remove('relax-mode', 'night-mode');
+    };
+  }, [visualMode]);
+
+  const handleSelectVisualMode = (nextMode: VisualMode) => {
+    setVisualMode(nextMode);
+    try {
+      window.localStorage.setItem(VISUAL_MODE_STORAGE_KEY, nextMode);
+    } catch {
+      // Ignore storage restrictions in private browsing
+    }
+  };
 
   const openContact = (
     topic: ContactTopicId = 'psicoterapia',
@@ -123,8 +163,17 @@ export default function App() {
     openContact('visita', roomId);
   };
 
+  const visualModeClass =
+    visualMode === 'relax'
+      ? 'relax-mode'
+      : visualMode === 'night'
+        ? 'night-mode'
+        : '';
+
   return (
-    <div className="flex min-h-screen flex-col bg-cream-ground text-graphite-ink">
+    <div
+      className={`flex min-h-screen flex-col bg-cream-ground text-graphite-ink transition-colors duration-200 ${visualModeClass}`}
+    >
       {mapsQuotaExceeded && (
         <div className="sticky top-0 z-50 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-sm text-amber-900 shadow-sm">
           <span>
@@ -150,10 +199,14 @@ export default function App() {
         Pular para o conteúdo principal
       </a>
 
-      <Header onOpenContact={openContact} />
+      <Header
+        onOpenContact={openContact}
+        visualMode={visualMode}
+        onSelectVisualMode={handleSelectVisualMode}
+      />
 
       <div className="relative flex flex-1 flex-col overflow-x-clip">
-        <OrganicBackdrop />
+        {visualMode === 'default' && <OrganicBackdrop />}
 
         <main id="conteudo-principal" className="relative z-10 flex-1">
           {/* 1. Hero (Primeira Dobra) */}
@@ -235,7 +288,7 @@ export default function App() {
                 />
                 <figcaption className="flex items-center justify-between gap-4 px-1 pt-3 md:pt-4">
                   <span className="font-body text-body-sm text-graphite-muted">
-                    Espaço real de convivência na sede do Bacacheri — mural colorido, rede, sofá e acesso tranquilo às salas.
+                    Nosso espaço de convivência no Bacacheri — mural colorido, rede, sofá e acesso tranquilo às salas.
                   </span>
                   <span className="hidden shrink-0 items-center gap-1.5 sm:inline-flex" aria-hidden="true">
                     <span className="h-2.5 w-2.5 rounded-full bg-terracotta-red" />
@@ -308,6 +361,9 @@ export default function App() {
             </div>
           </section>
 
+          {/* 2.5. Guia Visual "Sua Primeira Visita" (Previsibilidade Sensorial) */}
+          <FirstVisitGuide />
+
           {/* 3. Bloco "Conheça nossas salas" + Vídeo da estrutura */}
           <section
             id="salas"
@@ -332,7 +388,7 @@ export default function App() {
             />
             <figcaption className="flex flex-wrap items-center justify-between gap-3 px-1 pt-3 md:pt-4">
               <span className="font-body text-body-sm text-graphite-muted">
-                Foto real da área central na Av. Paraná, 1634 — as portas identificadas por cor facilitam a orientação e dão previsibilidade desde a chegada.
+                Área central na Av. Paraná, 1634 — as portas identificadas por cor facilitam a orientação e trazem previsibilidade desde a chegada.
               </span>
               <span className="inline-flex items-center gap-2 font-body text-label-sm text-graphite-ink">
                 <span className="inline-flex items-center gap-1">
@@ -432,7 +488,7 @@ export default function App() {
                   </h3>
                 </div>
                 <p className="font-body text-body-md text-graphite-muted text-pretty">
-                  Supervisão individual, em grupo e intervisão colegial não-punitiva baseada em evidências, com casos 100% anonimizados (LGPD/CFP).
+                  Supervisão individual, em grupo e intervisão colegial não punitiva baseada em evidências, com casos 100% anonimizados (LGPD/CFP).
                 </p>
                 <button
                   type="button"
@@ -483,10 +539,16 @@ export default function App() {
 
           {/* 5. Perguntas Frequentes */}
           <FaqAccordion />
+
+          {/* 5.5. Vitrine Curada do Instagram @clinica_cores */}
+          <InstagramShowcase />
         </main>
 
         {/* 6. Rodapé Institucional e Ético */}
-        <Footer onOpenContact={openContact} />
+        <Footer
+          onOpenContact={openContact}
+          onOpenPrivacy={() => setPrivacyOpen(true)}
+        />
       </div>
 
       {/* Modais interativos */}
@@ -503,16 +565,25 @@ export default function App() {
         onClose={() => setContactOpen(false)}
       />
 
-      {/* Atalho discreto e acessível para abrir mensagem rápida no WhatsApp */}
-      <button
-        type="button"
-        onClick={() => openContact('psicoterapia')}
-        aria-label="Abrir mensagem rápida para o WhatsApp da Clínica Cores"
-        className="no-print fixed right-4 bottom-4 z-30 inline-flex min-h-[48px] items-center gap-2 rounded-full border border-navy-border/40 bg-navy-blue px-4 py-2.5 font-body text-label-sm text-on-navy-blue shadow-md transition-opacity duration-120 ease-out hover:opacity-92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:right-6 sm:bottom-6 sm:px-5 sm:text-label-lg cursor-pointer"
+      <PrivacyNoticeModal
+        isOpen={privacyOpen}
+        onClose={() => setPrivacyOpen(false)}
+      />
+
+      {/* Atalho discreto e acessível para abrir o WhatsApp em 1 clique com mensagem pronta */}
+      <a
+        href={buildWhatsAppUrl(
+          'Olá, equipe da Clínica Cores! Gostaria de tirar uma dúvida e saber sobre horários disponíveis.',
+        )}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Abrir WhatsApp da Clínica Cores com mensagem pronta em 1 clique"
+        className="no-print fixed right-4 bottom-4 z-30 inline-flex min-h-[48px] items-center gap-2 rounded-full border border-navy-border/40 bg-navy-blue px-4 py-2.5 font-body text-label-sm text-on-navy-blue shadow-md transition-opacity duration-120 ease-out hover:opacity-92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:right-6 sm:bottom-6 sm:px-5 sm:text-label-lg"
       >
         <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
         <span>WhatsApp rápido</span>
-      </button>
+        <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+      </a>
     </div>
   );
 }

@@ -245,15 +245,15 @@ function ClinicMapResolver() {
 export function ClinicLocationMap() {
   if (!GOOGLE_MAPS_API_KEY) {
     return (
-      <div className="flex min-h-[160px] flex-col items-start justify-center gap-2 rounded-lg border border-outline-soft bg-surface-soft p-5">
+      <div className="flex flex-col gap-2 rounded-lg border border-outline-soft bg-surface-soft p-5">
         <div className="inline-flex items-center gap-2 text-navy-blue">
           <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span className="font-body text-label-lg text-graphite-ink">
-            Localização confirmada no Bacacheri
+            Sede no Bacacheri — pronta para sua visita
           </span>
         </div>
         <p className="font-body text-body-sm text-graphite-muted">
-          Abra o endereço diretamente no Google Maps pelos botões abaixo para visualizar a rota e os pontos de referência.
+          Use os botões abaixo para abrir o ponto exato no Google Maps ou traçar a melhor rota até a Av. Paraná, 1634 · Sala 10 (CEP 82510-000).
         </p>
       </div>
     );

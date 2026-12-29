@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Menu, MessageCircle, X } from 'lucide-react';
+import { Leaf, Menu, MessageCircle, Moon, X } from 'lucide-react';
 import { CLINIC_INFO, ContactTopicId } from '../data/clinicData';
+
+export type VisualMode = 'default' | 'relax' | 'night';
 
 interface HeaderProps {
   onOpenContact: (topic?: ContactTopicId) => void;
+  visualMode: VisualMode;
+  onSelectVisualMode: (mode: VisualMode) => void;
 }
 
 const NAV_LINKS = [
@@ -13,7 +17,11 @@ const NAV_LINKS = [
   { href: '#para-psicologos', id: 'para-psicologos', label: 'Para Psicólogos' },
 ] as const;
 
-export function Header({ onOpenContact }: HeaderProps) {
+export function Header({
+  onOpenContact,
+  visualMode,
+  onSelectVisualMode,
+}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [logoFailed, setLogoFailed] = useState(false);
@@ -72,7 +80,7 @@ export function Header({ onOpenContact }: HeaderProps) {
               width={144}
               height={48}
               onError={() => setLogoFailed(true)}
-              className="h-11 w-auto object-contain md:h-12"
+              className="brand-logo h-10 w-auto object-contain sm:h-11 md:h-12"
             />
           )}
         </a>
@@ -101,11 +109,61 @@ export function Header({ onOpenContact }: HeaderProps) {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div
+            role="group"
+            aria-label="Modos de conforto visual"
+            className="flex shrink-0 items-center gap-1.5"
+          >
+            <button
+              type="button"
+              onClick={() =>
+                onSelectVisualMode(visualMode === 'relax' ? 'default' : 'relax')
+              }
+              aria-pressed={visualMode === 'relax'}
+              aria-label={
+                visualMode === 'relax'
+                  ? 'Desativar Modo Relaxante e voltar ao padrão'
+                  : 'Ativar Modo Relaxante (suaviza as cores, oculta formas decorativas e deixa a leitura mais leve)'
+              }
+              title="Modo Relaxante"
+              className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full border px-2.5 py-2 font-body text-label-sm whitespace-nowrap transition-colors duration-120 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground xl:px-3.5 cursor-pointer ${
+                visualMode === 'relax'
+                  ? 'border-navy-blue bg-navy-tint text-navy-blue'
+                  : 'border-outline-soft bg-surface-card text-graphite-ink hover:bg-surface-muted'
+              }`}
+            >
+              <Leaf className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+              <span className="hidden xl:inline">Relaxante</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                onSelectVisualMode(visualMode === 'night' ? 'default' : 'night')
+              }
+              aria-pressed={visualMode === 'night'}
+              aria-label={
+                visualMode === 'night'
+                  ? 'Desativar Modo Noturno e voltar ao padrão'
+                  : 'Ativar Modo Noturno (fundo escuro acolhedor com contraste confortável para a noite)'
+              }
+              title="Modo Noturno"
+              className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full border px-2.5 py-2 font-body text-label-sm whitespace-nowrap transition-colors duration-120 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground xl:px-3.5 cursor-pointer ${
+                visualMode === 'night'
+                  ? 'border-navy-blue bg-navy-tint text-navy-blue'
+                  : 'border-outline-soft bg-surface-card text-graphite-ink hover:bg-surface-muted'
+              }`}
+            >
+              <Moon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+              <span className="hidden xl:inline">Noturno</span>
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={() => onOpenContact('psicoterapia')}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-navy-blue px-3.5 py-2 font-body text-label-sm whitespace-nowrap text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground lg:min-h-[48px] lg:gap-2 lg:px-5 lg:py-3 lg:text-label-lg cursor-pointer"
+            className="hidden min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-navy-blue px-3.5 py-2 font-body text-label-sm whitespace-nowrap text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:inline-flex lg:min-h-[48px] lg:gap-2 lg:px-5 lg:py-3 lg:text-label-lg cursor-pointer"
           >
             <MessageCircle className="h-[18px] w-[18px] shrink-0 lg:h-5 lg:w-5" aria-hidden="true" />
             <span className="lg:hidden">WhatsApp</span>
@@ -147,6 +205,55 @@ export function Header({ onOpenContact }: HeaderProps) {
                 {link.label}
               </a>
             ))}
+            <div className="mt-2 flex flex-col gap-1 border-t border-outline-soft pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenContact('psicoterapia');
+                }}
+                className="flex min-h-[44px] items-center gap-2 rounded-full bg-navy-blue px-4 font-body text-label-lg text-on-navy-blue transition-opacity hover:opacity-90 cursor-pointer sm:hidden"
+              >
+                <MessageCircle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                <span>Falar no WhatsApp</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  onSelectVisualMode(visualMode === 'relax' ? 'default' : 'relax')
+                }
+                aria-pressed={visualMode === 'relax'}
+                className={`flex min-h-[44px] items-center gap-2 rounded-md px-4 text-left font-body text-label-lg transition-colors cursor-pointer ${
+                  visualMode === 'relax'
+                    ? 'bg-navy-tint text-navy-blue'
+                    : 'text-graphite-ink hover:bg-surface-muted'
+                }`}
+              >
+                <Leaf className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                <span>
+                  {visualMode === 'relax' ? 'Modo Relaxante: ativado' : 'Ativar Modo Relaxante'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  onSelectVisualMode(visualMode === 'night' ? 'default' : 'night')
+                }
+                aria-pressed={visualMode === 'night'}
+                className={`flex min-h-[44px] items-center gap-2 rounded-md px-4 text-left font-body text-label-lg transition-colors cursor-pointer ${
+                  visualMode === 'night'
+                    ? 'bg-navy-tint text-navy-blue'
+                    : 'text-graphite-ink hover:bg-surface-muted'
+                }`}
+              >
+                <Moon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                <span>
+                  {visualMode === 'night' ? 'Modo Noturno: ativado' : 'Ativar Modo Noturno'}
+                </span>
+              </button>
+            </div>
           </div>
         </nav>
       )}
