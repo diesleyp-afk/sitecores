@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Camera, Clock, ExternalLink, Map as MapIcon, MapPin, MessageCircle } from 'lucide-react';
 import { CLINIC_INFO, ContactTopicId } from '../data/clinicData';
+import { ClinicLocationMap } from './ClinicLocationMap';
+import { OrganicBackdrop } from './OrganicBackdrop';
 
 interface FooterProps {
   onOpenContact: (topic?: ContactTopicId) => void;
@@ -18,9 +20,10 @@ export function Footer({ onOpenContact }: FooterProps) {
   return (
     <footer
       id="contato"
-      className="scroll-mt-24 border-t border-outline-soft bg-surface-card"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-outline-soft bg-surface-card"
     >
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-12 md:px-6">
+      <OrganicBackdrop variant="footer" />
+      <div className="relative z-10 mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-12 md:px-6">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-5">
             <div className="flex flex-col items-start gap-2">
@@ -106,7 +109,7 @@ export function Footer({ onOpenContact }: FooterProps) {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-md font-body text-body-sm font-medium text-navy-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue"
               >
-                <span>Prefere abrir o WhatsApp direto sem preencher?</span>
+                <span>Abrir WhatsApp direto agora</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>
@@ -125,6 +128,9 @@ export function Footer({ onOpenContact }: FooterProps) {
                   {CLINIC_INFO.locationReference}
                 </p>
               </div>
+
+              <ClinicLocationMap />
+
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
                   href={CLINIC_INFO.mapsUrl}

@@ -162,6 +162,10 @@
 }
 
 @media (forced-colors: active) {
+  .organic-backdrop {
+    display: none !important;
+  }
+
   button,
   a,
   article,
@@ -193,7 +197,8 @@
   nav,
   button,
   [role="dialog"],
-  .no-print {
+  .no-print,
+  .organic-backdrop {
     display: none !important;
   }
 

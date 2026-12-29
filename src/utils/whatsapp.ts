@@ -103,6 +103,38 @@ export function buildWhatsAppMessage(draft: ContactDraft): string {
   return lines.join('\n');
 }
 
+export function buildQuickWhatsAppMessage(draft: {
+  name?: string;
+  topicId: ContactTopicId;
+  roomId?: RoomItem['id'] | 'sem-preferencia';
+  period?: PreferredPeriod | '';
+  audience?: AudienceOption | '';
+  notes?: string;
+}): string {
+  const topic =
+    CONTACT_TOPICS.find((item) => item.id === draft.topicId) ?? CONTACT_TOPICS[0];
+  const cleanedName = draft.name?.trim();
+  const greeting = cleanedName
+    ? `Olá, equipe da ${CLINIC_INFO.name}! Meu nome é ${cleanedName}.`
+    : `Olá, equipe da ${CLINIC_INFO.name}!`;
+
+  const lines = [greeting, draft.notes?.trim() || topic.defaultGreeting];
+
+  const metaParts: string[] = [`Assunto: ${topic.label}`];
+  if (draft.audience) {
+    metaParts.push(`Perfil: ${draft.audience}`);
+  }
+  if (topic.showRoomSelect && draft.roomId && draft.roomId !== 'sem-preferencia') {
+    metaParts.push(`Sala: ${resolveRoomLabel(draft.roomId)}`);
+  }
+  if (draft.period) {
+    metaParts.push(`Período preferido: ${draft.period}`);
+  }
+
+  lines.push(metaParts.join(' · '));
+  return lines.join('\n');
+}
+
 export function buildWhatsAppUrl(message: string, phone = CLINIC_INFO.whatsappNumber): string {
   const digitsOnly = phone.replace(/\D/g, '');
   return `https://wa.me/${digitsOnly}?text=${encodeURIComponent(message)}`;

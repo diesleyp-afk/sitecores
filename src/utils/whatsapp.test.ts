@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildQuickWhatsAppMessage,
   buildWhatsAppMessage,
   buildWhatsAppUrl,
   getDefaultAudienceForTopic,
@@ -56,6 +57,29 @@ test('buildWhatsAppMessage includes room only for room-related topics and uses d
 
   assert.match(visitMsg, /Sala de interesse: Sala Azul\./);
   assert.match(visitMsg, /Quero conhecer a iluminação da sala\./);
+});
+
+test('buildQuickWhatsAppMessage works cleanly without requiring name or optional fields', () => {
+  const fastMsg = buildQuickWhatsAppMessage({
+    topicId: 'avaliacao',
+    period: 'Manhã',
+  });
+
+  assert.match(fastMsg, /^Olá, equipe da Clínica Cores!/);
+  assert.doesNotMatch(fastMsg, /\[seu nome\]/);
+  assert.match(fastMsg, /Assunto: Avaliação Neuropsicológica/);
+  assert.match(fastMsg, /Período preferido: Manhã/);
+
+  const namedMsg = buildQuickWhatsAppMessage({
+    name: 'Juliana',
+    topicId: 'visita',
+    roomId: 'sala-amarela',
+    notes: 'Posso passar na quinta à tarde?',
+  });
+
+  assert.match(namedMsg, /Meu nome é Juliana\./);
+  assert.match(namedMsg, /Sala: Sala Amarela/);
+  assert.match(namedMsg, /Posso passar na quinta à tarde\?/);
 });
 
 test('buildWhatsAppUrl encodes text and uses official Clínica Cores phone 5541998147938', () => {

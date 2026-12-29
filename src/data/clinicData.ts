@@ -228,7 +228,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'primeiro-contato',
     question: 'Como funciona o primeiro contato?',
     answer:
-      'O atendimento pelo WhatsApp é 100% humano, sem robôs ou mensagens automáticas apressadas. Você conversa diretamente com a nossa equipe para tirar dúvidas sobre horários, perfil do atendimento e acessibilidade antes de agendar.',
+      'Ao enviar sua mensagem no WhatsApp, você recebe uma saudação inicial padrão para agilizar o contato e, em seguida, nossa equipe responde pessoalmente para tirar dúvidas sobre horários, perfil do atendimento e acessibilidade antes de agendar.',
   },
   {
     id: 'agenda-neuroafirmativa',
@@ -303,3 +303,41 @@ export const CONTACT_TOPICS: ContactTopic[] = [
 ];
 
 export const PREFERRED_PERIODS = ['Manhã', 'Tarde', 'Noite', 'Sábado'] as const;
+
+export interface QuickWhatsAppPreset {
+  id: string;
+  label: string;
+  topicId: ContactTopicId;
+  message: string;
+}
+
+export const QUICK_WHATSAPP_PRESETS: QuickWhatsAppPreset[] = [
+  {
+    id: 'preset-psicoterapia',
+    label: 'Agendar psicoterapia',
+    topicId: 'psicoterapia',
+    message:
+      'Olá, equipe da Clínica Cores! Gostaria de saber sobre horários disponíveis para psicoterapia individual.',
+  },
+  {
+    id: 'preset-avaliacao',
+    label: 'Avaliação neuropsicológica',
+    topicId: 'avaliacao',
+    message:
+      'Olá, equipe da Clínica Cores! Gostaria de informações sobre como funciona a avaliação neuropsicológica e a anamnese inicial.',
+  },
+  {
+    id: 'preset-grupos',
+    label: 'Grupos / RPG em Cores',
+    topicId: 'grupos',
+    message:
+      'Olá, equipe da Clínica Cores! Tenho interesse em conhecer os grupos de habilidades sociais e o RPG em Cores.',
+  },
+  {
+    id: 'preset-sublocacao',
+    label: 'Salas / Sublocação',
+    topicId: 'sublocacao',
+    message:
+      'Olá, equipe da Clínica Cores! Gostaria de conhecer as salas e consultar horários de sublocação no Bacacheri.',
+  },
+];

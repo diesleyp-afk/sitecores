@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
   Brain,
   ClipboardList,
   DoorOpen,
+  ExternalLink,
   GraduationCap,
   MapPin,
   MessageCircle,
@@ -14,6 +15,7 @@ import {
   AccentTone,
   CLINIC_INFO,
   ContactTopicId,
+  QUICK_WHATSAPP_PRESETS,
   ROOMS,
   RoomItem,
   SERVICES,
@@ -23,9 +25,11 @@ import { ClinicImage } from './components/ClinicImage';
 import { FaqAccordion } from './components/FaqAccordion';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { OrganicBackdrop } from './components/OrganicBackdrop';
 import { RoomDetailModal } from './components/RoomDetailModal';
 import { StructureVideoCard } from './components/StructureVideoCard';
 import { WhatsAppModal } from './components/WhatsAppModal';
+import { buildWhatsAppUrl } from './utils/whatsapp';
 
 const SERVICE_ACCENT_MAP: Record<
   AccentTone,
@@ -97,6 +101,13 @@ export default function App() {
     'sem-preferencia',
   );
   const [selectedRoom, setSelectedRoom] = useState<RoomItem | null>(null);
+  const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
+
+  useEffect(() => {
+    const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
+    return () => window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
+  }, []);
 
   const openContact = (
     topic: ContactTopicId = 'psicoterapia',
@@ -114,6 +125,23 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-cream-ground text-graphite-ink">
+      {mapsQuotaExceeded && (
+        <div className="sticky top-0 z-50 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-xs text-amber-900 shadow-sm md:text-sm">
+          <span>
+            Google Maps Platform quota reached. If you are the app owner, visit{' '}
+            <a
+              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-amber-950 underline hover:text-amber-800"
+            >
+              maps developer site
+            </a>{' '}
+            for instructions to update your account.
+          </span>
+        </div>
+      )}
+
       {/* Link de acessibilidade para navegação por teclado */}
       <a
         href="#conteudo-principal"
@@ -126,10 +154,9 @@ export default function App() {
 
       <main id="conteudo-principal" className="flex-1">
         {/* 1. Hero (Primeira Dobra) */}
-        <section
-          id="topo"
-          className="scroll-mt-24 mx-auto max-w-[1200px] px-4 pt-6 pb-12 md:px-6 md:pt-12 md:pb-[72px]"
-        >
+        <section id="topo" className="relative scroll-mt-24 overflow-x-clip">
+          <OrganicBackdrop variant="hero" />
+          <div className="relative z-10 mx-auto max-w-[1200px] px-4 pt-6 pb-12 md:px-6 md:pt-12 md:pb-[72px]">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="flex flex-col gap-5 lg:col-span-6 lg:gap-6">
               <a
@@ -150,7 +177,7 @@ export default function App() {
               </h1>
 
               <p className="max-w-prose font-body text-body-lg text-graphite-muted text-pretty">
-                Atendimento neuroafirmativo para crianças, adolescentes, adultos e famílias no Bacacheri, Curitiba — com escuta ética, ambiente confortável e atendimento humano desde a primeira mensagem.
+                Atendimento neuroafirmativo para crianças, adolescentes, adultos e famílias no Bacacheri, Curitiba — com escuta ética, ambiente confortável e retorno acolhedor desde a primeira mensagem.
               </p>
 
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
@@ -160,7 +187,7 @@ export default function App() {
                   className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-navy-blue px-5 py-3 text-center font-body text-[14px] leading-snug font-semibold text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:w-auto cursor-pointer"
                 >
                   <MessageCircle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                  <span>Conversar com a equipe no WhatsApp</span>
+                  <span>Conversar no WhatsApp</span>
                 </button>
 
                 <a
@@ -169,6 +196,26 @@ export default function App() {
                 >
                   <span>Conhecer os serviços</span>
                 </a>
+              </div>
+
+              <div className="flex flex-col gap-2 pt-1">
+                <span className="font-body text-body-sm font-medium text-graphite-muted">
+                  Ou envie uma mensagem pronta em 1 clique:
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {QUICK_WHATSAPP_PRESETS.slice(0, 3).map((preset) => (
+                    <a
+                      key={preset.id}
+                      href={buildWhatsAppUrl(preset.message)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-outline-soft bg-surface-card px-3.5 py-2 font-body text-label-sm text-navy-blue transition-colors hover:border-navy-border hover:bg-navy-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue"
+                    >
+                      <span>{preset.label}</span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -195,13 +242,16 @@ export default function App() {
               </figure>
             </div>
           </div>
+          </div>
         </section>
 
         {/* 2. Bloco "Como podemos ajudar" */}
         <section
           id="servicos"
-          className="scroll-mt-24 mx-auto max-w-[1200px] border-t border-outline-soft px-4 py-12 md:px-6 md:py-[72px]"
+          className="relative scroll-mt-24 overflow-x-clip border-t border-outline-soft"
         >
+          <OrganicBackdrop variant="services" />
+          <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-12 md:px-6 md:py-[72px]">
           <div className="mb-6 flex max-w-2xl flex-col gap-2 md:mb-8">
             <h2 className="font-headline text-headline-lg text-graphite-ink">
               Como podemos ajudar
@@ -255,13 +305,16 @@ export default function App() {
               );
             })}
           </div>
+          </div>
         </section>
 
         {/* 3. Bloco "Conheça nossas salas" + Vídeo da estrutura */}
         <section
           id="salas"
-          className="scroll-mt-24 mx-auto max-w-[1200px] border-t border-outline-soft px-4 py-12 md:px-6 md:py-[72px]"
+          className="relative scroll-mt-24 overflow-x-clip border-t border-outline-soft"
         >
+          <OrganicBackdrop variant="rooms" />
+          <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-12 md:px-6 md:py-[72px]">
           <div className="mb-6 flex max-w-2xl flex-col gap-2 md:mb-8">
             <h2 className="font-headline text-headline-lg text-graphite-ink">
               Conheça nossas salas
@@ -355,13 +408,16 @@ export default function App() {
           </div>
 
           <StructureVideoCard onScheduleVisit={() => openContact('visita')} />
+          </div>
         </section>
 
         {/* 4. Bloco "Para Psicólogos — Supervisão e Sublocação" */}
         <section
           id="para-psicologos"
-          className="scroll-mt-24 mx-auto max-w-[1200px] border-t border-outline-soft px-4 py-12 md:px-6 md:py-[72px]"
+          className="relative scroll-mt-24 overflow-x-clip border-t border-outline-soft"
         >
+          <OrganicBackdrop variant="cta" />
+          <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-12 md:px-6 md:py-[72px]">
           <article className="flex flex-col gap-6 rounded-xl border border-outline-soft bg-surface-card p-6 md:gap-8 md:p-8">
             <header className="flex max-w-2xl flex-col gap-1.5">
               <span className="font-body text-label-sm tracking-wider text-navy-blue uppercase">
@@ -428,6 +484,7 @@ export default function App() {
               </button>
             </footer>
           </article>
+          </div>
         </section>
 
         {/* 5. Perguntas Frequentes */}
@@ -450,6 +507,17 @@ export default function App() {
         initialRoomId={contactRoomId}
         onClose={() => setContactOpen(false)}
       />
+
+      {/* Atalho discreto e acessível para abrir mensagem rápida no WhatsApp */}
+      <button
+        type="button"
+        onClick={() => openContact('psicoterapia')}
+        aria-label="Abrir mensagem rápida para o WhatsApp da Clínica Cores"
+        className="no-print fixed right-4 bottom-4 z-30 inline-flex min-h-[48px] items-center gap-2 rounded-full border border-navy-border/40 bg-navy-blue px-4 py-2.5 font-body text-label-sm text-on-navy-blue shadow-md transition-opacity duration-120 ease-out hover:opacity-92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground sm:right-6 sm:bottom-6 sm:px-5 sm:text-label-lg cursor-pointer"
+      >
+        <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span>WhatsApp rápido</span>
+      </button>
     </div>
   );
 }
