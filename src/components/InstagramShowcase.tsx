@@ -7,6 +7,8 @@ interface CuratedInstagramHighlight {
   tag: string;
   title: string;
   summary: string;
+  href: string;
+  actionLabel: string;
   image: string;
   imageAlt: string;
   tone: 'navy' | 'terracotta' | 'amber';
@@ -14,37 +16,43 @@ interface CuratedInstagramHighlight {
 
 const INSTAGRAM_HIGHLIGHTS: CuratedInstagramHighlight[] = [
   {
-    id: 'espaco-bacacheri',
-    tag: 'Nosso espaço',
-    title: 'Recepção calma e acolhedora no Bacacheri',
+    id: 'tour-clinica',
+    tag: 'Tour em vídeo',
+    title: 'Tour real pela nossa sede no Bacacheri',
     summary:
-      'Mural colorido, rede sobre tatame, sofá e portas identificadas por cor para dar previsibilidade desde a chegada.',
+      'Veja em vídeo a entrada, a recepção com mural colorido e rede, os batentes coloridos e cada detalhe acolhedor das salas.',
+    href: 'https://www.instagram.com/reel/DbtuZdbSOML/',
+    actionLabel: 'Assistir ao tour no Instagram',
     image: './images/hero-clinica-cores.jpg',
     imageAlt:
       'Foto real do espaço de convivência da Clínica Cores no Bacacheri com mural colorido, rede e sofá.',
     tone: 'amber',
   },
   {
-    id: 'grupos-rpg',
-    tag: 'Grupos e RPG em Cores',
-    title: 'Jogos de tabuleiro e habilidades sociais na prática',
+    id: 'primeira-consulta',
+    tag: 'Primeira consulta',
+    title: 'Como funciona o início do acompanhamento',
     summary:
-      'Encontros em pequenas turmas na Sala Azul para praticar comunicação, escuta e cooperação em ambiente seguro.',
+      'Do contato inicial pelo WhatsApp à anamnese com os responsáveis, acolhimento, vínculo e definição conjunta da frequência.',
+    href: 'https://www.instagram.com/p/DchNQF9GeJl/',
+    actionLabel: 'Ler o carrossel no Instagram',
+    image: './images/sala-amarela.jpg',
+    imageAlt:
+      'Foto real da Sala Amarela da Clínica Cores com duas poltronas confortáveis, plantas e iluminação quente acolhedora.',
+    tone: 'terracotta',
+  },
+  {
+    id: 'habilidades-saidas-sociais',
+    tag: 'Habilidades e Saídas Sociais',
+    title: 'Jogos, oficinas práticas e vivências na comunidade',
+    summary:
+      'Treino individual ou em grupo com jogos de tabuleiro, culinária, artesanato e Saídas Sociais em cinema, mercado e parques.',
+    href: 'https://www.instagram.com/p/DCUiJHExEPS/',
+    actionLabel: 'Ver detalhes no Instagram',
     image: './images/sala-azul.jpg',
     imageAlt:
       'Foto real da Sala Azul da Clínica Cores com mesa ampla e estante repleta de jogos de tabuleiro e livros.',
     tone: 'navy',
-  },
-  {
-    id: 'cuidado-sensorial',
-    tag: 'Rotina neuroafirmativa',
-    title: 'Materiais lúdicos e conforto sensorial para todas as idades',
-    summary:
-      'Recursos táteis, bola suíça e organização pensada para respeitar o perfil sensorial e o ritmo de cada pessoa.',
-    image: './images/sala-vermelha.jpg',
-    imageAlt:
-      'Foto real da Sala Vermelha da Clínica Cores com tapete modular EVA, bola suíça e materiais lúdicos.',
-    tone: 'terracotta',
   },
 ];
 
@@ -101,10 +109,10 @@ export function InstagramShowcase() {
         {INSTAGRAM_HIGHLIGHTS.map((item) => (
           <a
             key={item.id}
-            href={CLINIC_INFO.instagramUrl}
+            href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${item.title} — abrir ${CLINIC_INFO.instagramHandle} no Instagram`}
+            aria-label={`${item.title} — ${item.actionLabel} (${CLINIC_INFO.instagramHandle})`}
             className="group flex h-full flex-col justify-between gap-4 rounded-lg border border-outline-soft bg-surface-card p-4 transition-colors duration-120 ease-out hover:border-navy-border hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground"
           >
             <div className="flex flex-col gap-3">
@@ -129,7 +137,7 @@ export function InstagramShowcase() {
             </div>
 
             <span className="inline-flex min-h-[44px] items-center gap-1.5 font-body text-label-sm text-navy-blue underline-offset-4 group-hover:underline">
-              <span>Ver no Instagram {CLINIC_INFO.instagramHandle}</span>
+              <span>{item.actionLabel}</span>
               <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
             </span>
           </a>

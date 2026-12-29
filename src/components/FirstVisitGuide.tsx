@@ -13,7 +13,7 @@ const FIRST_VISIT_STEPS: VisitStep[] = [
     stepNumber: '01',
     title: 'Chegada na Av. Paraná, 1634 · Bacacheri',
     description:
-      'Atendimento na Sala 10, com fácil acesso no Bacacheri e chegada tranquila, sem aglomeração.',
+      'Atendimento na Sobre Loja 10 (ou online, quando preferir), com fácil acesso no Bacacheri e chegada tranquila, sem aglomeração.',
     accent: 'navy',
     icon: 'arrival',
   },
@@ -21,7 +21,7 @@ const FIRST_VISIT_STEPS: VisitStep[] = [
     stepNumber: '02',
     title: 'Recepção acolhedora com mural e rede',
     description:
-      'Espaço de convivência calmo com mural colorido, rede sobre tatame, sofá confortável e livros para chegar sem pressa.',
+      'Espaço de convivência calmo com mural colorido, rede sobre tatame, sofá confortável, livros e detalhes lúdicos para chegar sem pressa.',
     accent: 'amber',
     icon: 'reception',
   },
@@ -35,9 +35,9 @@ const FIRST_VISIT_STEPS: VisitStep[] = [
   },
   {
     stepNumber: '04',
-    title: 'Primeiro encontro sem pressão, no seu ritmo',
+    title: 'Acolhimento, vínculo e ritmo combinado',
     description:
-      'Escuta ética e neuroafirmativa, ajustando iluminação, recursos sensoriais e pausas conforme o seu conforto.',
+      'Anamnese com os responsáveis (infantojuvenil) ou conversa inicial de vínculo e objetivos (adolescentes e adultos), definindo juntos a frequência ideal.',
     accent: 'neutral',
     icon: 'session',
   },

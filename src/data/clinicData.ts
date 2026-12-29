@@ -36,6 +36,8 @@ export interface RoomItem {
 
 export interface StructureVideoConfig {
   videoUrl: string;
+  instagramTourUrl: string;
+  instagramTourLabel: string;
   heading: string;
   subtitle: string;
   comingSoonTitle: string;
@@ -62,13 +64,17 @@ export const CLINIC_INFO = {
   fullTagline: 'Psicologia, Neurodivergência e Convivência',
   locationShort: 'Av. Paraná, 1634 · Bacacheri, Curitiba',
   addressOfficial: 'Av. Paraná, 1634 · Sala 10 · Bacacheri, Curitiba — PR · CEP 82510-000',
+  arrivalGuidance:
+    'Atendimento na Av. Paraná, 1634 · Sobre Loja 10 · Bacacheri — entrada tranquila e sinalizada para facilitar sua chegada.',
   locationReference:
     'Fácil acesso no Bacacheri, em ambiente tranquilo preparado para conforto sensorial e privacidade.',
   hours: 'Segunda a sexta, das 8h às 20h · Sábados, das 8h às 17h (mediante agendamento)',
   hoursShort: 'Seg a sex, 8h–20h · Sábados, 8h–17h (sob agendamento)',
   crp: 'Clínica Cores · Resp. Técnico: Diesley Patrick Moraes — CRP 08/30225 · CNPJ 45.160.147/0001-87',
   ethicsNote:
-    'Atuação em conformidade com o Código de Ética Profissional do Psicólogo (sem promessas de cura ou garantia de resultados), Resoluções CFP nº 31/2022 e nº 06/2019 e proteção de dados conforme a LGPD.',
+    'Atuação em conformidade com o Código de Ética Profissional do Psicólogo (sem promessas de cura ou garantia de resultados), Resoluções CFP nº 31/2022, nº 06/2019 e Res. CFP nº 14/2023, e proteção de dados conforme a LGPD.',
+  emergencyNote:
+    'Este canal não realiza atendimento de urgência; em crise emocional imediata, procure o SAMU (192), UPA, CAPS ou ligue para o CVV (188).',
   whatsappNumber: '5541998147938',
   whatsappDisplay: '(41) 99814-7938',
   whatsappDirectUrl: 'https://wa.me/5541998147938',
@@ -92,22 +98,24 @@ export const CLINIC_INFO = {
 
 export const STRUCTURE_VIDEO: StructureVideoConfig = {
   videoUrl: '',
+  instagramTourUrl: 'https://www.instagram.com/reel/DbtuZdbSOML/',
+  instagramTourLabel: 'Assistir ao tour no Instagram',
   heading: 'Conheça toda a estrutura da Clínica Cores em vídeo',
   subtitle:
     'Um tour pelos corredores, recepção e salas sensoriais para que você saiba exatamente o que encontrar antes da sua primeira visita.',
-  comingSoonTitle: 'Tour em vídeo em produção',
+  comingSoonTitle: 'Tour completo disponível no Instagram',
   comingSoonDescription:
-    'Estamos finalizando a gravação do tour completo pelo espaço na Av. Paraná, 1634. Enquanto o vídeo não vai ao ar, você pode agendar uma visita presencial tranquila para conhecer as salas sem compromisso.',
-  ctaLabel: 'Agendar visita presencial pelo WhatsApp',
+    'Assista ao tour real pela nossa sede na Av. Paraná, 1634 diretamente no @clinica_cores ou agende uma visita presencial tranquila para conhecer as salas sem compromisso.',
+  ctaLabel: 'Agendar visita presencial',
 };
 
 export const SERVICES: ServiceItem[] = [
   {
     id: 'psicoterapia-individual',
     title: 'Psicoterapia Individual',
-    subtitle: 'Crianças, adolescentes e adultos',
+    subtitle: 'Crianças, adolescentes e adultos · presencial e online',
     description:
-      'Acompanhamento clínico baseado em evidências (ABA, ACT e terapias contextuais), respeitando o perfil sensorial, a autonomia e o ritmo de cada pessoa.',
+      'Acompanhamento clínico baseado em evidências — Análise do Comportamento Aplicada (ABA), Terapia de Aceitação e Compromisso (ACT) e terapias contextuais —, com acolhimento, vínculo e respeito ao perfil sensorial e ao ritmo de cada pessoa.',
     accent: 'navy',
     icon: 'brain',
     topicId: 'psicoterapia',
@@ -117,17 +125,17 @@ export const SERVICES: ServiceItem[] = [
     title: 'Avaliação Neuropsicológica',
     subtitle: 'Realizada exclusivamente por psicólogos com registro ativo no CRP',
     description:
-      'Iniciada com anamnese prévia para mapear a história clínica antes do plano de avaliação (incluindo protocolo ADOS-2 quando indicado), com devolutiva clara para famílias e escolas.',
+      'Iniciada com anamnese prévia para mapear a história clínica antes do plano de avaliação, combinando instrumentos psicológicos favoráveis no SATEPSI e protocolo observacional ADOS-2 quando indicado, com devolutiva clara para famílias e escolas.',
     accent: 'terracotta',
     icon: 'clipboard',
     topicId: 'avaliacao',
   },
   {
     id: 'grupos-habilidades-sociais',
-    title: 'Grupos de Habilidades Sociais',
-    subtitle: 'Infantil, adolescente e adulto · inclui RPG em Cores',
+    title: 'Habilidades Sociais & Saídas Sociais',
+    subtitle: 'Individual ou em grupo · infantil, adolescente e adulto · RPG em Cores',
     description:
-      'Espaços estruturados e acolhedores — incluindo encontros de RPG em Cores — para praticar interação social, comunicação e autonomia de forma leve e sem julgamentos.',
+      'Protocolos validados em formato individual ou grupos por nível de desenvolvimento, com jogos de tabuleiro e virtuais, RPG em Cores, culinária, artesanato e Saídas Sociais (mercado, cinema, shopping e parques) para autonomia e segurança.',
     accent: 'amber',
     icon: 'users',
     topicId: 'grupos',
@@ -136,9 +144,9 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'saude-mental-escolas-empresas',
     title: 'Saúde Mental para Escolas e Empresas',
-    subtitle: 'Adaptação escolar (PEI) e saúde mental no trabalho (NR-1)',
+    subtitle: 'Adaptação escolar (PEI) e NR-1 (gestão de riscos psicossociais)',
     description:
-      'Orientação sobre rotina e inclusão escolar junto a famílias e educadores, além de palestras e programas de promoção de saúde mental para equipes corporativas.',
+      'Orientação sobre rotina e inclusão escolar junto a famílias e educadores, além de palestras e programas de saúde mental no trabalho alinhados à NR-1 (gestão de riscos psicossociais).',
     accent: 'neutral',
     icon: 'school',
     topicId: 'escolas-empresas',
@@ -169,7 +177,7 @@ export const ROOMS: RoomItem[] = [
     ],
     capacity: 'Todas as faixas etárias · atendimento individual, família ou pequenos grupos',
     availabilityNote:
-      'Disponível para atendimentos da clínica e coworking clínico (hora avulsa, turnos fixos de 4h ou sábados sob agendamento).',
+      'Disponível para atendimentos da clínica e coworking clínico — hora avulsa, turnos fixos de 4h ou sábados sob agendamento.',
   },
   {
     id: 'sala-azul',
@@ -194,7 +202,7 @@ export const ROOMS: RoomItem[] = [
     ],
     capacity: 'Todas as faixas etárias · atendimento individual, supervisão ou grupos',
     availabilityNote:
-      'Disponível por hora avulsa, turnos fixos de 4h semanais ou sábados sob agendamento.',
+      'Disponível para atendimentos da clínica e coworking clínico — hora avulsa, turnos fixos de 4h ou sábados sob agendamento.',
   },
   {
     id: 'sala-amarela',
@@ -219,16 +227,16 @@ export const ROOMS: RoomItem[] = [
     ],
     capacity: 'Todas as faixas etárias · atendimento individual, família ou pequenos grupos',
     availabilityNote:
-      'Disponível para atendimentos da clínica e profissionais parceiros em horários livres.',
+      'Disponível para atendimentos da clínica e coworking clínico — hora avulsa, turnos fixos de 4h ou sábados sob agendamento.',
   },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'primeiro-contato',
-    question: 'Como funciona o primeiro contato?',
+    question: 'Como funciona o primeiro contato e a primeira consulta?',
     answer:
-      'Ao enviar sua mensagem no WhatsApp, você recebe uma saudação inicial padrão para agilizar o contato e, em seguida, nossa equipe responde pessoalmente para tirar dúvidas sobre horários, perfil do atendimento e acessibilidade antes de agendar.',
+      'Você envia uma mensagem pelo WhatsApp contando um pouco sobre o que precisa para direcionarmos ao profissional mais adequado. No atendimento infantojuvenil, iniciamos com uma anamnese com os responsáveis sobre histórico e rotina familiar e escolar; para adolescentes e adultos, a primeira sessão prioriza acolhimento, vínculo e objetivos da terapia. Ao final, alinhamos juntos a frequência ideal (em geral semanal no início, podendo evoluir para quinzenal em manutenção), presencial ou online.',
   },
   {
     id: 'agenda-neuroafirmativa',
@@ -238,9 +246,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'recibo-nota-fiscal',
-    question: 'A clínica atende por plano de saúde ou fornece documentos para reembolso?',
+    question: 'A clínica emite recibo ou nota fiscal?',
     answer:
-      'No momento, não somos credenciados a planos de saúde e os atendimentos são realizados na modalidade particular. Porém, emitimos nota fiscal e os documentos complementares necessários (como declarações com identificação e CRP do psicólogo responsável) para que você possa solicitar reembolso junto ao seu plano, conforme as regras da sua operadora.',
+      'Sim. Os atendimentos são particulares e emitimos nota fiscal e documentos complementares (como declarações com identificação e CRP do psicólogo responsável) para organização financeira ou solicitações de reembolso, conforme as regras de cada contrato.',
   },
   {
     id: 'diferenca-clinico-oficinas',
@@ -276,9 +284,9 @@ export const CONTACT_TOPICS: ContactTopic[] = [
   },
   {
     id: 'escolas-empresas',
-    label: 'Escolas e Empresas — plano de adaptação escolar (PEI) e norma NR-1',
+    label: 'Escolas e Empresas — adaptação escolar (PEI) e NR-1 (gestão de riscos psicossociais)',
     defaultGreeting:
-      'Gostaria de conversar sobre palestras, plano de adaptação escolar (PEI) ou saúde mental no trabalho (norma NR-1).',
+      'Gostaria de conversar sobre palestras, plano de adaptação escolar (PEI) ou NR-1 (gestão de riscos psicossociais).',
   },
   {
     id: 'supervisao',
@@ -288,9 +296,9 @@ export const CONTACT_TOPICS: ContactTopic[] = [
   },
   {
     id: 'sublocacao',
-    label: 'Sublocação de Salas (Coworking Clínico)',
+    label: 'Coworking Clínico (Cessão de Infraestrutura)',
     defaultGreeting:
-      'Sou profissional da saúde mental e gostaria de consultar horários e valores de sublocação.',
+      'Sou profissional da saúde mental e gostaria de consultar horários e condições do coworking clínico.',
     showRoomSelect: true,
   },
   {
@@ -335,9 +343,9 @@ export const QUICK_WHATSAPP_PRESETS: QuickWhatsAppPreset[] = [
   },
   {
     id: 'preset-sublocacao',
-    label: 'Salas / Sublocação',
+    label: 'Coworking Clínico',
     topicId: 'sublocacao',
     message:
-      'Olá, equipe da Clínica Cores! Gostaria de conhecer as salas e consultar horários de sublocação no Bacacheri.',
+      'Olá, equipe da Clínica Cores! Gostaria de conhecer as salas e consultar horários do coworking clínico no Bacacheri.',
   },
 ];

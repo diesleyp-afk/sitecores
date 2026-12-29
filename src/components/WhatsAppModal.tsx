@@ -214,7 +214,7 @@ export function WhatsAppModal({
                       setMessageEditedManually(false);
                       setCustomMessage('');
                     }}
-                    className="inline-flex min-h-[44px] items-center rounded-md px-2 font-body text-label-sm text-navy-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md px-2.5 font-body text-[14px] leading-snug font-semibold text-navy-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
                   >
                     Restaurar texto padrão
                   </button>
@@ -390,7 +390,7 @@ export function WhatsAppModal({
 
                   <div className="flex flex-col gap-1.5">
                     <span className="font-body text-label-sm text-graphite-ink">
-                      Melhor período para retorno
+                      Período preferido para atendimento ou sala
                     </span>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                       {PREFERRED_PERIODS.map((option) => {
@@ -420,22 +420,29 @@ export function WhatsAppModal({
               )}
             </div>
 
-            <div className="flex items-start gap-2.5 rounded-lg bg-cream-ground p-3.5">
-              <ShieldCheck
-                className="mt-0.5 h-4 w-4 shrink-0 text-navy-blue"
-                aria-hidden="true"
-              />
-              <p className="font-body text-body-sm text-graphite-muted">
-                Por privacidade (LGPD), não é necessário enviar dados clínicos ou laudos por aqui — apenas o assunto desejado. Se preferir, também pode abrir o{' '}
-                <a
-                  href={`https://wa.me/${whatsappNumber || CLINIC_INFO.whatsappNumber}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-navy-blue underline underline-offset-2"
-                >
-                  WhatsApp sem mensagem pronta
-                </a>
-                .
+            <div className="flex flex-col gap-2 rounded-lg bg-cream-ground p-3.5">
+              <div className="flex items-start gap-2.5">
+                <ShieldCheck
+                  className="mt-0.5 h-4 w-4 shrink-0 text-navy-blue"
+                  aria-hidden="true"
+                />
+                <div className="flex flex-col gap-1">
+                  <p className="font-body text-body-sm text-graphite-muted">
+                    Por privacidade (LGPD), não é necessário enviar dados clínicos ou laudos por aqui — apenas o assunto desejado.
+                  </p>
+                  <a
+                    href={`https://wa.me/${whatsappNumber || CLINIC_INFO.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 self-start rounded-md font-body text-[14px] leading-snug font-semibold text-navy-blue underline underline-offset-4 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue"
+                  >
+                    <span>Ou abrir WhatsApp em branco</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+              <p className="border-t border-outline-soft pt-2 font-body text-body-sm text-graphite-muted">
+                {CLINIC_INFO.emergencyNote}
               </p>
             </div>
           </div>

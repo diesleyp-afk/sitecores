@@ -1,86 +1,70 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   APILoadingStatus,
   APIProvider,
-  AdvancedMarker,
   InfoWindow,
   Map as GoogleMap,
-  Pin,
-  useAdvancedMarkerRef,
+  Marker,
   useApiLoadingStatus,
   useMap,
-  useMapsLibrary,
+  useMarkerRef,
 } from '@vis.gl/react-google-maps';
 import { Crosshair, ExternalLink, MapPin } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
 
 const GOOGLE_MAPS_API_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY ?? '').trim();
-const ATTRIBUTION_IDS = ['gmp_mcp_codeassist_v1_aistudio'];
-const PRIMARY_PLACE_QUERY =
-  'Clínica Cores Intervenção Comportamental, Av. Paraná, 1634, Bacacheri, Curitiba - PR';
-const FALLBACK_PLACE_QUERY = 'Av. Paraná, 1634, Bacacheri, Curitiba - PR, 82510-000';
 
-interface ResolvedClinicPlace {
-  displayName: string;
-  formattedAddress: string;
-  location: { lat: number; lng: number };
-  googleMapsURI?: string;
-}
+const CLINIC_COORDINATES = {
+  lat: -25.39927,
+  lng: -49.24538,
+} as const;
 
-function isQuotaError(err: unknown): boolean {
-  const text = err instanceof Error ? `${err.name} ${err.message}` : String(err);
+function CleanAddressCard() {
   return (
-    text.includes('429') ||
-    text.includes('RESOURCE_EXHAUSTED') ||
-    text.includes('OVER_QUERY_LIMIT') ||
-    text.includes('OverQuotaMapError') ||
-    text.includes('QuotaExceededError')
+    <div className="flex flex-col gap-2 rounded-lg border border-outline-soft bg-surface-soft p-5">
+      <div className="inline-flex items-center gap-2 text-navy-blue">
+        <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span className="font-body text-label-lg text-graphite-ink">
+          Sede no Bacacheri — pronta para sua visita
+        </span>
+      </div>
+      <p className="font-body text-body-sm text-graphite-muted">
+        Use os botões abaixo para abrir o ponto exato no Google Maps ou traçar a melhor rota até a sede (CEP 82510-000).
+      </p>
+    </div>
   );
 }
 
-interface ClinicMapViewportProps {
-  place: ResolvedClinicPlace;
-}
-
-function ClinicMapViewport({ place }: ClinicMapViewportProps) {
+function ClinicMapViewport() {
   const map = useMap();
-  const [markerRef, marker] = useAdvancedMarkerRef();
+  const [markerRef, marker] = useMarkerRef();
   const [infoOpen, setInfoOpen] = useState(true);
 
   const handleRecenter = useCallback(() => {
     if (!map) return;
-    map.panTo(place.location);
+    map.panTo(CLINIC_COORDINATES);
     map.setZoom(16);
     setInfoOpen(true);
-  }, [map, place.location]);
+  }, [map]);
 
   return (
     <div className="relative overflow-hidden rounded-lg border border-outline-soft bg-surface-muted">
       <div className="h-[280px] w-full sm:h-[320px]">
         <GoogleMap
-          mapId="DEMO_MAP_ID"
-          defaultCenter={place.location}
+          defaultCenter={CLINIC_COORDINATES}
           defaultZoom={16}
           gestureHandling="cooperative"
           streetViewControl={false}
           mapTypeControl={false}
           fullscreenControl={true}
-          internalUsageAttributionIds={ATTRIBUTION_IDS}
           className="h-full w-full"
         >
-          <AdvancedMarker
+          <Marker
             ref={markerRef}
-            position={place.location}
-            title={place.displayName}
+            position={CLINIC_COORDINATES}
+            title="Clínica Cores — Intervenção Comportamental"
             onClick={() => setInfoOpen((prev) => !prev)}
-          >
-            <Pin
-              background="#051259"
-              borderColor="#051259"
-              glyphColor="#FAF6EE"
-              scale={1.15}
-            />
-          </AdvancedMarker>
+          />
 
           {infoOpen && marker && (
             <InfoWindow
@@ -90,20 +74,16 @@ function ClinicMapViewport({ place }: ClinicMapViewportProps) {
             >
               <div className="flex flex-col gap-1.5 pr-1 font-body text-graphite-ink">
                 <p className="text-[14px] leading-snug font-bold text-navy-blue">
-                  {place.displayName}
+                  Clínica Cores — Intervenção Comportamental
                 </p>
                 <p className="text-[14px] leading-snug text-graphite-muted">
-                  {place.formattedAddress}
+                  Av. Paraná, 1634 · Sobre Loja 10 · Bacacheri, Curitiba — PR
                 </p>
                 <a
-                  href={
-                    place.googleMapsURI && place.googleMapsURI.startsWith('https://')
-                      ? place.googleMapsURI
-                      : CLINIC_INFO.directionsUrl
-                  }
+                  href={CLINIC_INFO.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 py-1 text-[14px] font-semibold text-navy-blue underline-offset-4 hover:underline"
+                  className="mt-1 inline-flex min-h-[44px] items-center gap-1 py-1 text-[14px] font-semibold text-navy-blue underline-offset-4 hover:underline"
                 >
                   <span>Traçar rota no Google Maps</span>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -127,136 +107,22 @@ function ClinicMapViewport({ place }: ClinicMapViewportProps) {
   );
 }
 
-function ClinicMapResolver() {
+function ClinicMapContainer() {
   const apiStatus = useApiLoadingStatus();
-  const placesLib = useMapsLibrary('places');
-  const [resolvedPlace, setResolvedPlace] = useState<ResolvedClinicPlace | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const lastFetchedKeyRef = useRef<string | null>(null);
-  const inFlightRef = useRef<{
-    key: string;
-    promise: Promise<ResolvedClinicPlace | null>;
-  } | null>(null);
-
-  useEffect(() => {
-    if (!placesLib) return;
-
-    const requestKey = PRIMARY_PLACE_QUERY;
-    if (lastFetchedKeyRef.current === requestKey) return;
-
-    let cancelled = false;
-
-    const runLookup = async (): Promise<ResolvedClinicPlace | null> => {
-      const queries = [PRIMARY_PLACE_QUERY, FALLBACK_PLACE_QUERY];
-      for (const textQuery of queries) {
-        const { places } = await placesLib.Place.searchByText({
-          textQuery,
-          fields: ['displayName', 'formattedAddress', 'location', 'googleMapsURI'],
-          language: 'pt-BR',
-          region: 'BR',
-          maxResultCount: 1,
-        });
-        const match = places?.[0];
-        if (match?.location) {
-          return {
-            displayName: match.displayName || CLINIC_INFO.name,
-            formattedAddress: match.formattedAddress || CLINIC_INFO.addressOfficial,
-            location: {
-              lat: match.location.lat(),
-              lng: match.location.lng(),
-            },
-            googleMapsURI: match.googleMapsURI ?? undefined,
-          };
-        }
-      }
-      return null;
-    };
-
-    const activePromise =
-      inFlightRef.current?.key === requestKey
-        ? inFlightRef.current.promise
-        : runLookup();
-
-    inFlightRef.current = { key: requestKey, promise: activePromise };
-
-    activePromise
-      .then((place) => {
-        if (cancelled) return;
-        lastFetchedKeyRef.current = requestKey;
-        if (place) {
-          setResolvedPlace(place);
-          setLoadError(null);
-        } else {
-          setLoadError('Não foi possível localizar o marcador interativo agora.');
-        }
-      })
-      .catch((err: unknown) => {
-        if (cancelled) return;
-        lastFetchedKeyRef.current = requestKey;
-        if (isQuotaError(err)) {
-          window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
-        }
-        setLoadError('O mapa interativo está temporariamente indisponível.');
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [placesLib]);
 
   if (
     apiStatus === APILoadingStatus.FAILED ||
-    apiStatus === APILoadingStatus.AUTH_FAILURE ||
-    loadError
+    apiStatus === APILoadingStatus.AUTH_FAILURE
   ) {
-    return (
-      <div className="flex min-h-[200px] flex-col items-start justify-center gap-2 rounded-lg border border-outline-soft bg-surface-soft p-5">
-        <div className="inline-flex items-center gap-2 text-navy-blue">
-          <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span className="font-body text-label-lg text-graphite-ink">
-            Mapa interativo temporariamente indisponível
-          </span>
-        </div>
-        <p className="font-body text-body-sm text-graphite-muted">
-          Use os botões abaixo para abrir a localização exata da Clínica Cores diretamente no aplicativo do Google Maps.
-        </p>
-      </div>
-    );
+    return <CleanAddressCard />;
   }
 
-  if (!resolvedPlace) {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="flex h-[280px] w-full flex-col items-center justify-center gap-2 rounded-lg border border-outline-soft bg-surface-soft p-6 text-center sm:h-[320px]"
-      >
-        <MapPin className="h-6 w-6 text-navy-blue" aria-hidden="true" />
-        <p className="font-body text-body-sm font-medium text-graphite-ink">
-          Carregando mapa interativo da Av. Paraná, 1634 — Bacacheri…
-        </p>
-      </div>
-    );
-  }
-
-  return <ClinicMapViewport place={resolvedPlace} />;
+  return <ClinicMapViewport />;
 }
 
 export function ClinicLocationMap() {
   if (!GOOGLE_MAPS_API_KEY) {
-    return (
-      <div className="flex flex-col gap-2 rounded-lg border border-outline-soft bg-surface-soft p-5">
-        <div className="inline-flex items-center gap-2 text-navy-blue">
-          <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span className="font-body text-label-lg text-graphite-ink">
-            Sede no Bacacheri — pronta para sua visita
-          </span>
-        </div>
-        <p className="font-body text-body-sm text-graphite-muted">
-          Use os botões abaixo para abrir o ponto exato no Google Maps ou traçar a melhor rota até a Av. Paraná, 1634 · Sala 10 (CEP 82510-000).
-        </p>
-      </div>
-    );
+    return <CleanAddressCard />;
   }
 
   return (
@@ -265,14 +131,13 @@ export function ClinicLocationMap() {
         apiKey={GOOGLE_MAPS_API_KEY}
         language="pt-BR"
         region="BR"
-        libraries={['marker', 'places']}
       >
-        <ClinicMapResolver />
+        <ClinicMapContainer />
       </APIProvider>
       <p className="font-body text-body-sm text-graphite-muted">
-        Mapa fornecido por Google Maps Platform — sujeito aos{' '}
+        Mapa fornecido por Google Maps — sujeito aos{' '}
         <a
-          href="https://maps.google.com/help/terms_maps/?utm_campaign=gmp_mcp_codeassist_v1_aistudio"
+          href="https://maps.google.com/help/terms_maps/"
           target="_blank"
           rel="noopener noreferrer"
           className="underline underline-offset-2 hover:text-navy-blue"

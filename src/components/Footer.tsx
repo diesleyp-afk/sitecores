@@ -127,6 +127,9 @@ export function Footer({ onOpenContact, onOpenPrivacy }: FooterProps) {
                   {CLINIC_INFO.addressOfficial}
                 </p>
                 <p className="font-body text-body-sm text-graphite-muted">
+                  {CLINIC_INFO.arrivalGuidance}
+                </p>
+                <p className="font-body text-body-sm text-graphite-muted">
                   {CLINIC_INFO.hours}
                 </p>
               </div>
@@ -171,9 +174,14 @@ export function Footer({ onOpenContact, onOpenPrivacy }: FooterProps) {
               <span>Aviso de Privacidade (LGPD)</span>
             </button>
           </div>
-          <p className="max-w-2xl font-body text-body-sm text-graphite-muted text-pretty">
-            {CLINIC_INFO.ethicsNote}
-          </p>
+          <div className="flex max-w-2xl flex-col gap-1.5">
+            <p className="font-body text-body-sm text-graphite-muted text-pretty">
+              {CLINIC_INFO.ethicsNote}
+            </p>
+            <p className="font-body text-body-sm text-graphite-muted text-pretty">
+              {CLINIC_INFO.emergencyNote}
+            </p>
+          </div>
         </div>
       </div>
     </footer>

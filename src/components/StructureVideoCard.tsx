@@ -1,4 +1,4 @@
-import { Film, MessageCircle, Video } from 'lucide-react';
+import { ExternalLink, Film, MessageCircle, Video } from 'lucide-react';
 import { STRUCTURE_VIDEO } from '../data/clinicData';
 import { resolveStructureVideo } from '../utils/video';
 
@@ -30,7 +30,7 @@ export function StructureVideoCard({ onScheduleVisit }: StructureVideoCardProps)
       </div>
 
       {resolved.kind === 'empty' ? (
-        <div className="flex flex-col justify-between gap-6 rounded-lg border border-outline-soft bg-cream-ground p-6 md:flex-row md:items-center md:p-8">
+        <div className="flex flex-col justify-between gap-6 rounded-lg border border-outline-soft bg-cream-ground p-6 lg:flex-row lg:items-center md:p-8">
           <div className="flex items-start gap-4 max-w-2xl">
             <span
               className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-navy-tint text-navy-blue"
@@ -51,14 +51,27 @@ export function StructureVideoCard({ onScheduleVisit }: StructureVideoCardProps)
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onScheduleVisit}
-            className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-navy-blue px-6 py-3 font-body text-label-lg text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground md:w-auto md:whitespace-nowrap cursor-pointer"
-          >
-            <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span>{STRUCTURE_VIDEO.ctaLabel}</span>
-          </button>
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:shrink-0">
+            <a
+              href={STRUCTURE_VIDEO.instagramTourUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-navy-blue px-5 py-3 font-body text-label-lg whitespace-nowrap text-on-navy-blue transition-opacity duration-120 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground"
+            >
+              <Video className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span>{STRUCTURE_VIDEO.instagramTourLabel}</span>
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+
+            <button
+              type="button"
+              onClick={onScheduleVisit}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-outline-strong bg-surface-card px-5 py-3 font-body text-label-lg whitespace-nowrap text-graphite-ink transition-colors duration-120 ease-out hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue focus-visible:ring-offset-2 focus-visible:ring-offset-cream-ground cursor-pointer"
+            >
+              <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span>{STRUCTURE_VIDEO.ctaLabel}</span>
+            </button>
+          </div>
         </div>
       ) : resolved.kind === 'youtube' ? (
         <div className="aspect-video w-full overflow-hidden rounded-lg border border-outline-soft bg-graphite-ink">

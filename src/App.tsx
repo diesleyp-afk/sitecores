@@ -123,13 +123,6 @@ export default function App() {
   const [selectedRoom, setSelectedRoom] = useState<RoomItem | null>(null);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [visualMode, setVisualMode] = useState<VisualMode>(readInitialVisualMode);
-  const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
-
-  useEffect(() => {
-    const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
-    window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
-    return () => window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
-  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -174,22 +167,6 @@ export default function App() {
     <div
       className={`flex min-h-screen flex-col bg-cream-ground text-graphite-ink transition-colors duration-200 ${visualModeClass}`}
     >
-      {mapsQuotaExceeded && (
-        <div className="sticky top-0 z-50 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-sm text-amber-900 shadow-sm">
-          <span>
-            Google Maps Platform quota reached. If you are the app owner, visit{' '}
-            <a
-              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-amber-950 underline hover:text-amber-800"
-            >
-              maps developer site
-            </a>{' '}
-            for instructions to update your account.
-          </span>
-        </div>
-      )}
 
       {/* Link de acessibilidade para navegação por teclado */}
       <a
@@ -464,7 +441,7 @@ export default function App() {
             <StructureVideoCard onScheduleVisit={() => openContact('visita')} />
           </section>
 
-          {/* 4. Bloco "Para Psicólogos — Supervisão e Sublocação" */}
+          {/* 4. Bloco "Para Psicólogos — Supervisão e Coworking Clínico" */}
           <section
             id="para-psicologos"
             className="scroll-mt-24 mx-auto max-w-[1200px] border-t border-outline-soft/75 px-4 py-12 md:px-6 md:py-[72px]"
@@ -475,7 +452,7 @@ export default function App() {
                 Para Psicólogos
               </span>
               <h2 className="font-headline text-headline-lg text-graphite-ink">
-                Supervisão e Sublocação de Salas
+                Supervisão e Coworking Clínico
               </h2>
             </header>
 
@@ -504,7 +481,7 @@ export default function App() {
                 <div className="inline-flex items-center gap-2 text-warm-amber">
                   <DoorOpen className="h-5 w-5 shrink-0 md:h-[22px] md:w-[22px]" aria-hidden="true" />
                   <h3 className="font-headline text-headline-sm text-graphite-ink">
-                    Sublocação de Salas (Coworking Clínico)
+                    Coworking Clínico (Cessão de Infraestrutura)
                   </h3>
                 </div>
                 <p className="font-body text-body-md text-graphite-muted text-pretty">
@@ -515,7 +492,7 @@ export default function App() {
                   onClick={() => openContact('sublocacao')}
                   className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-md font-body text-label-sm text-warm-amber underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-blue cursor-pointer"
                 >
-                  <span>Consultar sublocação</span>
+                  <span>Consultar coworking clínico</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
               </div>
