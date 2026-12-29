@@ -1,0 +1,6 @@
+{
+  "name": "Clínica Cores",
+  "description": "Psicologia, Neurodivergência e Convivência no Bacacheri, Curitiba — PR. Atendimento baseado em evidências, salas sensoriais, supervisão e sublocação para psicólogos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
